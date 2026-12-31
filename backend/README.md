@@ -74,3 +74,7 @@ DJANGO_DEBUG=true DB_HOST=localhost DB_USER=lms DB_PASSWORD=... python manage.py
 | `DJANGO_DEBUG` | 手元だけでtrueにする |
 
 死活監視は`/healthz`です。DBには接続しません。
+
+同じユーザー名でログインに10回失敗すると、5分間受け付けません。
+
+AWSで動かす手順は[infra/README.md](../infra/README.md)にあります。

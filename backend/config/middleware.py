@@ -1,4 +1,9 @@
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
+
+
+def locked_out(request, credentials=None, *args, **kwargs):
+    detail = "ログインの失敗が続いたため、しばらく受け付けません。5分ほど待ってください"
+    return JsonResponse({"detail": detail}, status=429)
 
 
 class HealthCheckMiddleware:

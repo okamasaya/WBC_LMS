@@ -85,7 +85,7 @@ class SetupDemoTests(TestCase):
         with patch.dict(os.environ, env):
             for _ in range(2):
                 call_command("setup_demo", stdout=StringIO())
-        self.assertTrue(self.client.login(username="boss", password="pw-for-tests"))
+        self.assertTrue(get_user_model().objects.get(username="boss").check_password("pw-for-tests"))
         self.assertEqual(Question.objects.filter(active=True).count(), 59 + 5 + 1821 + 2)
 
 
@@ -166,6 +166,15 @@ class ApiTests(DrillTestCase):
         self.assertEqual(send("/auth/login", {**data, "password": "x"}).status_code, 401)
         self.assertEqual(send("/auth/login", data).json(), {"username": "learner"})
         self.assertEqual(client.get("/api/v1/exams").status_code, 200)
+
+    def test_repeated_login_failures_lock_the_username(self):
+        client = Client()
+        data = {"username": "learner", "password": "wrong"}
+        for _ in range(9):
+            self.assertEqual(self.post("/auth/login", data, client).status_code, 401)
+        self.assertEqual(self.post("/auth/login", data, client).status_code, 429)
+        data["password"] = "pw-for-tests"
+        self.assertEqual(self.post("/auth/login", data, client).status_code, 429)
 
     def test_health_check_ignores_host(self):
         response = self.client.get("/healthz", headers={"host": "10.0.0.1"})

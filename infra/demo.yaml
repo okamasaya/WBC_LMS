@@ -1,0 +1,108 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  LMS demo on Lightsail - one container and one managed PostgreSQL database.
+  Apply it twice. The first run creates the database. Lightsail does not expose the database
+  address to CloudFormation, so the second run passes it in as DatabaseHost and adds the app.
+
+Parameters:
+  DatabaseHost:
+    Type: String
+    Default: ""
+    Description: Endpoint shown in the Lightsail console. Leave empty on the first run.
+  Image:
+    Type: String
+    Default: ""
+    Description: Public container image including its tag. Needed on the second run.
+  DatabaseBlueprint:
+    Type: String
+    Default: postgres_16
+  DatabaseBundle:
+    Type: String
+    Default: micro_2_0
+
+Conditions:
+  HasApp: !Not [!Equals [!Ref DatabaseHost, ""]]
+
+Rules:
+  AppNeedsImage:
+    RuleCondition: !Not [!Equals [!Ref DatabaseHost, ""]]
+    Assertions:
+      - Assert: !Not [!Equals [!Ref Image, ""]]
+        AssertDescription: Image is required when DatabaseHost is set.
+
+Resources:
+  DatabasePassword:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: lms-demo/database
+      Description: Database password. Generated, never typed by anyone.
+      GenerateSecretString: { PasswordLength: 32, ExcludePunctuation: true }
+  DjangoKey:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: lms-demo/django-key
+      Description: Django signing key.
+      GenerateSecretString: { PasswordLength: 64, ExcludePunctuation: true }
+  AdminPassword:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: lms-demo/admin
+      Description: First password of the Django user "admin". Read it in the console to sign in.
+      GenerateSecretString: { PasswordLength: 20, ExcludePunctuation: true }
+
+  Database:
+    Type: AWS::Lightsail::Database
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      RelationalDatabaseName: lms-demo-db
+      RelationalDatabaseBlueprintId: !Ref DatabaseBlueprint
+      RelationalDatabaseBundleId: !Ref DatabaseBundle
+      MasterDatabaseName: lms
+      MasterUsername: lmsadmin
+      MasterUserPassword: !Sub "{{resolve:secretsmanager:${DatabasePassword}:SecretString}}"
+      PubliclyAccessible: false
+      BackupRetention: true
+
+  App:
+    Type: AWS::Lightsail::Container
+    Condition: HasApp
+    DependsOn: Database
+    Properties:
+      ServiceName: lms-demo
+      Power: micro
+      Scale: 1
+      ContainerServiceDeployment:
+        Containers:
+          - ContainerName: web
+            Image: !Ref Image
+            Command: [sh, start-demo.sh]
+            Ports: [{ Port: "8000", Protocol: HTTP }]
+            Environment:
+              - { Variable: DJANGO_ALLOWED_HOSTS, Value: !Sub ".${AWS::Region}.cs.amazonlightsail.com" }
+              - Variable: DJANGO_SECRET_KEY
+                Value: !Sub "{{resolve:secretsmanager:${DjangoKey}:SecretString}}"
+              - { Variable: DB_HOST, Value: !Ref DatabaseHost }
+              - { Variable: DB_NAME, Value: lms }
+              - { Variable: DB_USER, Value: lmsadmin }
+              - Variable: DB_PASSWORD
+                Value: !Sub "{{resolve:secretsmanager:${DatabasePassword}:SecretString}}"
+              - { Variable: DEMO_ADMIN_USERNAME, Value: admin }
+              - Variable: DEMO_ADMIN_PASSWORD
+                Value: !Sub "{{resolve:secretsmanager:${AdminPassword}:SecretString}}"
+        PublicEndpoint:
+          ContainerName: web
+          ContainerPort: 8000
+          HealthCheckConfig:
+            Path: /healthz
+            SuccessCodes: "200"
+            IntervalSeconds: 15
+            TimeoutSeconds: 5
+            HealthyThreshold: 2
+            # Importing the questions takes about 30 seconds before the app answers.
+            UnhealthyThreshold: 10
+
+Outputs:
+  Url:
+    Condition: HasApp
+    Value: !GetAtt App.Url

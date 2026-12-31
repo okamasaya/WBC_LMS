@@ -185,7 +185,7 @@ def csrf(request: HttpRequest):
     return {"detail": "ok"}
 
 
-@api.post("/auth/login", auth=None, response={200: UserOut, 401: Message}, tags=["auth"], summary="ログイン")
+@api.post("/auth/login", auth=None, response={200: UserOut, 401: Message, 429: Message}, tags=["auth"], summary="ログイン")
 @decorate_view(csrf_protect)
 def log_in(request: HttpRequest, data: LoginIn):
     user = authenticate(request, username=data.username, password=data.password)
