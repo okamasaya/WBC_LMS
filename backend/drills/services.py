@@ -10,6 +10,7 @@ from django.utils import timezone
 
 from .models import Exercise, ExerciseItem, Option, Question
 
+MAX_COUNT = 200  # N2 alone has 1,821 questions.
 MODES = ("appropriate", "inappropriate", "mixed")
 OPPOSITE = {
     Option.Pool.APPROPRIATE: Option.Pool.INAPPROPRIATE,
@@ -67,12 +68,15 @@ def start_exercise(user, exam_id, mode="mixed", chapter=None, count=None, rng=No
     questions = Question.objects.filter(exam_id=exam_id, active=True)
     if chapter is not None:
         questions = questions.filter(chapter=chapter)
-    questions = list(questions.prefetch_related("options"))
-    if not questions:
+    ids = list(questions.values_list("pk", flat=True))
+    if not ids:
         raise DrillError("条件に合う問題がありません")
-    if count is not None and not 1 <= count <= len(questions):
-        raise DrillError(f"問題数は1〜{len(questions)}で指定してください")
-    chosen = rng.sample(questions, count or len(questions))
+    limit = min(len(ids), MAX_COUNT)
+    if count is not None and not 1 <= count <= limit:
+        raise DrillError(f"問題数は1〜{limit}で指定してください")
+    ids = rng.sample(ids, count or limit)
+    found = Question.objects.prefetch_related("options").in_bulk(ids)
+    chosen = [found[pk] for pk in ids]
     exercise = Exercise.objects.create(user=user, exam_id=exam_id, mode=mode)
     ExerciseItem.objects.bulk_create(
         ExerciseItem(exercise=exercise, position=i, **draw_item(q, mode, rng))

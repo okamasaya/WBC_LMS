@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "title": "TOEIC形式 リスニングデモ（1問）",
+  "examId": "TOEIC_STYLE_LISTENING_DEMO",
+  "questionFiles": [
+    "./toeic_style_listening_demo.json"
+  ],
+  "categories": [
+    {
+      "categoryLv1": "聴解",
+      "categoryLv2": "会話問題",
+      "categoryLv3": "会話問題",
+      "skillId": "SK_TOEIC_LS_CONVERSATION",
+      "skillName": "リスニング・会話問題"
+    }
+  ]
+}

@@ -5,6 +5,10 @@ WORKDIR /app/backend
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend /app/backend
+# The BKT model is shared with the Dash screens.
+COPY sandbox/dashboard/bkt/__init__.py sandbox/dashboard/bkt/model.py sandbox/dashboard/bkt/bkt_parameters.json /app/sandbox/dashboard/bkt/
+COPY prototype/language/JLPT_N2/conf_JLPT_N2_LK.json /app/prototype/language/JLPT_N2/
+COPY prototype/language/JLPT_N2/data/JLPT_N2_LK_*.json /app/prototype/language/JLPT_N2/data/
 # The importer reuses the authoring validator, its schemas and the question banks.
 COPY scripts/validate-it-bank.py /app/scripts/
 COPY prototype/it/GenAI_Passport /app/prototype/it/GenAI_Passport

@@ -12,10 +12,13 @@ services:
       retries: 30
   web:
     build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["sh", "start-demo.sh"]
     ports: ["127.0.0.1:8000:8000"]
     environment:
       DJANGO_DEBUG: "true"
       DB_HOST: db
+      DEMO_ADMIN_USERNAME: admin
+      DEMO_ADMIN_PASSWORD: admin-local-only
       DB_PASSWORD: lms
     depends_on:
       db: { condition: service_healthy }

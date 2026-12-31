@@ -1,22 +1,27 @@
 import json
+import os
 import random
 import tempfile
 from collections import Counter
 from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.staticfiles import finders
 from django.core.management import CommandError, call_command
 from django.test import Client, TestCase
 
 from .models import Exercise, Option, Question
 from .services import start_exercise
 
-DATA = settings.BASE_DIR.parent / "prototype/it/GenAI_Passport/data"
+DATA = settings.REPO_DIR / "prototype/it/GenAI_Passport/data"
 DEMO = DATA / "polarity_demo_questions.json"
 STANDARD = DATA / "GenAI_pp_1-2-4.json"
 EXAM = "GENAI_PASSPORT"
+N2 = settings.REPO_DIR / "prototype/language/JLPT_N2/conf_JLPT_N2_LK.json"
+LISTENING = sorted((settings.BASE_DIR / "drills/content").glob("conf_*.json"))
 
 
 def import_bank(*paths):
@@ -72,6 +77,16 @@ class DrawTests(DrillTestCase):
             self.assertEqual(
                 Counter(o["pool"] for o in item.options), {"correct": 1, "incorrect": 3}
             )
+
+
+class SetupDemoTests(TestCase):
+    def test_can_run_twice(self):
+        env = {"DEMO_ADMIN_USERNAME": "boss", "DEMO_ADMIN_PASSWORD": "pw-for-tests"}
+        with patch.dict(os.environ, env):
+            for _ in range(2):
+                call_command("setup_demo", stdout=StringIO())
+        self.assertTrue(self.client.login(username="boss", password="pw-for-tests"))
+        self.assertEqual(Question.objects.filter(active=True).count(), 59 + 5 + 1821 + 2)
 
 
 class ApiTests(DrillTestCase):
@@ -189,3 +204,57 @@ class ImportTests(DrillTestCase):
         with self.assertRaises(CommandError):
             self.reimport(lambda bank: None, name="another.json")
         self.assertEqual(Option.objects.count(), 40)
+
+
+class FixedBankTests(DrillTestCase):
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        call_command("import_fixed", str(N2), *map(str, LISTENING), stdout=StringIO())
+
+    def test_n2_questions(self):
+        self.assertEqual(Question.objects.filter(exam_id="JLPT_N2_LK").count(), 393 + 729 + 699)
+        body = self.post("/exercises", {"exam_id": "JLPT_N2_LK"}).json()
+        self.assertEqual(body["question_count"], 200)
+        self.assertTrue(body["items"][0]["is_html"])
+        self.assertIsNone(body["items"][0]["audio_url"])
+        source = json.loads((N2.parent / "data/JLPT_N2_LK_Vo.json").read_text())
+        for q in source:
+            option = Option.objects.get(question__question_id=q["question_id"], pool="correct")
+            self.assertEqual(option.text, q["correct_answer"])
+
+    def test_listening_demos_have_audio(self):
+        self.assertEqual(len(LISTENING), 2)
+        for exam in ("JLPT_N2_LISTENING_DEMO", "TOEIC_STYLE_LISTENING_DEMO"):
+            [item] = self.post("/exercises", {"exam_id": exam}).json()["items"]
+            self.assertTrue(item["audio_url"].endswith(".mp3"))
+            self.assertIsNotNone(finders.find(item["audio_url"].removeprefix("/static/")))
+
+
+class MasteryTests(DrillTestCase):
+    def answer(self, position, correct):
+        item = self.exercise.items.get(position=position)
+        choice = [o["is_correct"] for o in item.options].index(correct) + 1
+        url = f"/exercises/{self.exercise.id}/items/{position}/answer"
+        return self.post(url, {"choice": choice}).json()["mastery"]
+
+    def test_mastery_moves_with_each_answer_and_carries_over(self):
+        self.assertEqual(self.client.get("/api/v1/mastery").json(), [])
+        self.exercise = start_exercise(self.user, EXAM, chapter=1)
+        first = self.answer(1, True)
+        # Worked by hand: .2*.9/(.2*.9+.8*.25) = .473684, then + (1-.473684)*.1
+        self.assertAlmostEqual(first["p_mastery"], 0.5263158, places=6)
+        self.assertEqual(first["skill_name"], "第1章")
+
+        self.exercise = start_exercise(self.user, EXAM, chapter=1)
+        second = self.answer(1, False)
+        self.assertLess(second["p_mastery"], first["p_mastery"])
+        self.assertEqual((second["attempts"], second["correct_count"]), (2, 1))
+        self.assertEqual(second["trend"][:2], [0.2, first["p_mastery"]])
+        self.assertEqual(self.client.get("/api/v1/mastery").json(), [second])
+
+    def test_mastery_is_separate_for_each_learner(self):
+        self.exercise = start_exercise(self.user, EXAM, chapter=1)
+        self.answer(1, True)
+        self.client.force_login(get_user_model().objects.create_user("other"))
+        self.assertEqual(self.client.get("/api/v1/mastery").json(), [])

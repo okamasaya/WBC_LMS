@@ -1,10 +1,14 @@
 """Settings come from environment variables; production defaults are the safe ones."""
 import os
+import sys
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+REPO_DIR = BASE_DIR.parent
+# The BKT model lives in sandbox/dashboard/bkt and is shared with the Dash screens.
+sys.path.append(str(REPO_DIR))
 
 
 def env_bool(name, default):

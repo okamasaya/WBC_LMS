@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "title": "JLPT N2 聴解デモ（1問）",
+  "examId": "JLPT_N2_LISTENING_DEMO",
+  "questionFiles": [
+    "./jlpt_n2_listening_demo.json"
+  ],
+  "categories": [
+    {
+      "categoryLv1": "聴解",
+      "categoryLv2": "課題理解",
+      "categoryLv3": "課題理解",
+      "skillId": "SK_JLPT_N2_LS_TASK",
+      "skillName": "聴解・課題理解"
+    }
+  ]
+}

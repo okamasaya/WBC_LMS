@@ -18,6 +18,12 @@ class Question(models.Model):
     question = models.TextField("問題文")
     instructions = models.JSONField("末尾表現", default=dict, blank=True)
     explanation = models.TextField("共通解説")
+    # What learners' mastery is tracked by. One BKT chain per skill.
+    skill_id = models.CharField(max_length=100, db_index=True, default="")
+    skill_name = models.CharField("スキル", max_length=200, default="")
+    # N2 texts contain <br> and <u>; the IT banks are plain text and may contain a literal "<".
+    is_html = models.BooleanField("本文はHTML", default=False)
+    audio = models.CharField("音声ファイル", max_length=200, blank=True)
     active = models.BooleanField("出題する", default=True)
 
     class Meta:
@@ -38,7 +44,7 @@ class Option(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="options")
     pool = models.CharField("プール", max_length=13, choices=Pool)
     text = models.TextField("本文")
-    explanation = models.TextField("理由")
+    explanation = models.TextField("理由", blank=True)
 
     class Meta:
         ordering = ["option_id"]

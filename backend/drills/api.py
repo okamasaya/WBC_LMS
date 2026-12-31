@@ -6,12 +6,14 @@ from django.contrib.auth import authenticate, login, logout
 from django.db.models import Count
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
+from django.templatetags.static import static
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from ninja import Field, NinjaAPI, Schema
 from ninja.decorators import decorate_view
 from ninja.security import django_auth
 
 from . import services
+from .mastery import estimate_mastery
 from .models import Exercise, Question
 
 # django_auth uses the session cookie and enforces CSRF on every write.
@@ -43,7 +45,8 @@ class UserOut(Schema):
 
 class ExamOut(Schema):
     exam_id: str
-    chapter: int
+    chapter: int = Field(description="IT教材では章、N2形式の教材では分類の通し番号")
+    skill_name: str
     question_count: int
 
 
@@ -51,12 +54,14 @@ class ExerciseIn(Schema):
     exam_id: str
     mode: Literal["appropriate", "inappropriate", "mixed"] = "mixed"
     chapter: int | None = Field(None, ge=1)
-    count: int | None = Field(None, ge=1, description="省略すると条件に合う全問")
+    count: int | None = Field(None, ge=1, description="省略すると条件に合う全問。最大200問")
 
 
 class AnswerIn(Schema):
     choice: int = Field(ge=1, le=4, description="表示順の番号")
-    confidence: int | None = Field(None, ge=1, le=4)
+    confidence: int | None = Field(
+        None, ge=1, le=4, description="1=自信がある、2=少し自信がある、3=やや不安、4=直感に近い"
+    )
 
 
 class GradedOption(Schema):
@@ -64,6 +69,16 @@ class GradedOption(Schema):
     explanation: str
     pool: str
     is_correct: bool
+
+
+class SkillMastery(Schema):
+    skill_id: str
+    skill_name: str
+    attempts: int
+    correct_count: int
+    p_mastery: float = Field(description="習得確率の推定値。仮のパラメータによる値で、校正していない")
+    p_next_correct: float = Field(description="同じスキルの次の問題に正解する確率の推定値")
+    trend: list[float] = Field(description="初期値から始まる、回答ごとのp_masteryの推移")
 
 
 class Grade(Schema):
@@ -75,11 +90,17 @@ class Grade(Schema):
     options: list[GradedOption]
 
 
+class AnswerOut(Grade):
+    mastery: SkillMastery = Field(description="この回答を反映した、この問題のスキルの推定値")
+
+
 class ItemOut(Schema):
     position: int
     chapter: int
     topic: str
     question_text: str
+    is_html: bool = Field(description="trueなら本文、選択肢、解説は<br>と<u>を含むHTML。falseは文字のまま表示する")
+    audio_url: str | None = Field(description="聴解の音声。ない問題はnull")
     options: list[str] = Field(description="表示順の選択肢本文")
     grade: Grade | None = Field(description="回答前はnull。正解と解説は回答後か終了後にだけ返す")
 
@@ -124,6 +145,8 @@ def exercise_out(exercise):
                 "chapter": i.question.chapter,
                 "topic": i.question.topic,
                 "question_text": i.question_text,
+                "is_html": i.question.is_html,
+                "audio_url": static(i.question.audio) if i.question.audio else None,
                 # Option IDs are left out: their A/I suffixes give the answer away.
                 "options": [o["text"] for o in i.options],
                 "grade": grade_out(i) if i.answered_at or exercise.finished_at else None,
@@ -131,6 +154,25 @@ def exercise_out(exercise):
             for i in items
         ],
     }
+
+
+def mastery_out(user, skill_id=None):
+    result = estimate_mastery(user, skill_id)
+    trends = {}
+    for row in result["history"]:
+        trends.setdefault(row["SkillID"], [row["PBefore"]]).append(row["PAfterLearning"])
+    return [
+        {
+            "skill_id": s["SkillID"],
+            "skill_name": s["SkillName"],
+            "attempts": s["Attempts"],
+            "correct_count": s["CorrectCount"],
+            "p_mastery": s["PMastery"],
+            "p_next_correct": s["PNextCorrect"],
+            "trend": trends[s["SkillID"]],
+        }
+        for s in result["states"]
+    ]
 
 
 def own_exercise(request, exercise_id):
@@ -163,7 +205,7 @@ def log_out(request: HttpRequest):
 def exams(request: HttpRequest):
     return (
         Question.objects.filter(active=True)
-        .values("exam_id", "chapter")
+        .values("exam_id", "chapter", "skill_name")
         .annotate(question_count=Count("id"))
         .order_by("exam_id", "chapter")
     )
@@ -181,16 +223,23 @@ def get_exercise(request: HttpRequest, exercise_id: UUID):
 
 @api.post(
     "/exercises/{uuid:exercise_id}/items/{int:position}/answer",
-    response={200: Grade, 409: Message},
+    response={200: AnswerOut, 409: Message},
     tags=["drill"],
     summary="回答して採点結果と解説を受け取る",
 )
 def answer(request: HttpRequest, exercise_id: UUID, position: int, data: AnswerIn):
     exercise = own_exercise(request, exercise_id)
     get_object_or_404(exercise.items, position=position)
-    return 200, grade_out(services.answer_item(exercise, position, data.choice, data.confidence))
+    item = services.answer_item(exercise, position, data.choice, data.confidence)
+    [mastery] = mastery_out(request.user, item.question.skill_id)
+    return 200, {**grade_out(item), "mastery": mastery}
 
 
 @api.post("/exercises/{uuid:exercise_id}/finish", response=ExerciseOut, tags=["drill"], summary="演習を終える")
 def finish(request: HttpRequest, exercise_id: UUID):
     return exercise_out(services.finish_exercise(own_exercise(request, exercise_id)))
+
+
+@api.get("/mastery", response=list[SkillMastery], tags=["mastery"], summary="スキルごとの理解度推定")
+def mastery(request: HttpRequest):
+    return mastery_out(request.user)
