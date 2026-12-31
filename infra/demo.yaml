@@ -1,0 +1,137 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  LMS demo on Lightsail - one container and one managed PostgreSQL database.
+  Apply it twice. The first run creates the database. Lightsail does not expose the database
+  address to CloudFormation, so the second run passes it in as DatabaseHost and adds the app.
+
+Parameters:
+  Name:
+    Type: String
+    Default: lms-demo
+    AllowedPattern: "[a-z][a-z0-9-]{1,30}[a-z0-9]"
+    Description: Prefix for everything created here. Also use it as the stack name.
+  DatabaseHost:
+    Type: String
+    Default: ""
+    Description: Endpoint shown in the Lightsail console. Leave empty on the first run.
+  Image:
+    Type: String
+    Default: ""
+    Description: Public container image including its tag. Needed on the second run.
+  Power:
+    Type: String
+    Default: micro
+    AllowedValues: [nano, micro, small, medium]
+    Description: Container size. nano and micro have the same CPU; nano has 512 MB instead of 1 GB.
+  AllowedHosts:
+    Type: String
+    Default: ""
+    Description: Your own domain names, comma separated. Empty means the address Lightsail assigns.
+  ItBanks:
+    Type: String
+    Default: ""
+    Description: Question banks to load, as paths inside the image. Empty means the bundled ones.
+  FixedConfigs:
+    Type: String
+    Default: ""
+    Description: N2-style settings files to load, as paths inside the image. Empty means the bundled ones.
+  DatabaseBlueprint:
+    Type: String
+    Default: postgres_16
+  DatabaseBundle:
+    Type: String
+    Default: micro_2_0
+
+Conditions:
+  HasOwnHosts: !Not [!Equals [!Ref AllowedHosts, ""]]
+  HasApp: !Not [!Equals [!Ref DatabaseHost, ""]]
+
+Rules:
+  AppNeedsImage:
+    RuleCondition: !Not [!Equals [!Ref DatabaseHost, ""]]
+    Assertions:
+      - Assert: !Not [!Equals [!Ref Image, ""]]
+        AssertDescription: Image is required when DatabaseHost is set.
+
+Resources:
+  DatabasePassword:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub "${Name}/database"
+      Description: Database password. Generated, never typed by anyone.
+      GenerateSecretString: { PasswordLength: 32, ExcludePunctuation: true }
+  DjangoKey:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub "${Name}/django-key"
+      Description: Django signing key.
+      GenerateSecretString: { PasswordLength: 64, ExcludePunctuation: true }
+  AdminPassword:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub "${Name}/admin"
+      Description: First password of the Django user "admin". Read it in the console to sign in.
+      GenerateSecretString: { PasswordLength: 20, ExcludePunctuation: true }
+
+  Database:
+    Type: AWS::Lightsail::Database
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      RelationalDatabaseName: !Sub "${Name}-db"
+      RelationalDatabaseBlueprintId: !Ref DatabaseBlueprint
+      RelationalDatabaseBundleId: !Ref DatabaseBundle
+      MasterDatabaseName: lms
+      MasterUsername: lmsadmin
+      MasterUserPassword: !Sub "{{resolve:secretsmanager:${DatabasePassword}:SecretString}}"
+      PubliclyAccessible: false
+      BackupRetention: true
+
+  App:
+    Type: AWS::Lightsail::Container
+    Condition: HasApp
+    DependsOn: Database
+    Properties:
+      ServiceName: !Ref Name
+      Power: !Ref Power
+      Scale: 1
+      ContainerServiceDeployment:
+        Containers:
+          - ContainerName: web
+            Image: !Ref Image
+            Command: [sh, start-demo.sh]
+            Ports: [{ Port: "8000", Protocol: HTTP }]
+            Environment:
+              - Variable: DJANGO_ALLOWED_HOSTS
+                Value: !If
+                  - HasOwnHosts
+                  - !Sub "${AllowedHosts},.${AWS::Region}.cs.amazonlightsail.com"
+                  - !Sub ".${AWS::Region}.cs.amazonlightsail.com"
+              - { Variable: LMS_IT_BANKS, Value: !Ref ItBanks }
+              - { Variable: LMS_FIXED_CONFIGS, Value: !Ref FixedConfigs }
+              - Variable: DJANGO_SECRET_KEY
+                Value: !Sub "{{resolve:secretsmanager:${DjangoKey}:SecretString}}"
+              - { Variable: DB_HOST, Value: !Ref DatabaseHost }
+              - { Variable: DB_NAME, Value: lms }
+              - { Variable: DB_USER, Value: lmsadmin }
+              - Variable: DB_PASSWORD
+                Value: !Sub "{{resolve:secretsmanager:${DatabasePassword}:SecretString}}"
+              - { Variable: DEMO_ADMIN_USERNAME, Value: admin }
+              - Variable: DEMO_ADMIN_PASSWORD
+                Value: !Sub "{{resolve:secretsmanager:${AdminPassword}:SecretString}}"
+        PublicEndpoint:
+          ContainerName: web
+          ContainerPort: 8000
+          HealthCheckConfig:
+            Path: /healthz
+            SuccessCodes: "200"
+            IntervalSeconds: 15
+            TimeoutSeconds: 5
+            HealthyThreshold: 2
+            # Starting takes about 10 seconds. Leave room for a slow database connection.
+            UnhealthyThreshold: 10
+
+Outputs:
+  Url:
+    Condition: HasApp
+    Value: !GetAtt App.Url

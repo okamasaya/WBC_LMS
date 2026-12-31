@@ -1,0 +1,17 @@
+[
+  {
+    "question_id": "DEMO_TOEIC_LS_001",
+    "category_lv1": "聴解",
+    "category_lv2": "会話問題",
+    "category_lv3": "会話問題",
+    "difficulty": 3,
+    "question_text": "Listen to the conversation.<br>What will the man most likely do next?",
+    "option_1": "Change a room reservation",
+    "option_2": "Replace a projector",
+    "option_3": "Contact a client",
+    "option_4": "Postpone a presentation",
+    "correct_answer": "Change a room reservation",
+    "explanation": "正解は「Change a room reservation」です。<br>女性が部屋の予約の変更を頼み、男性が「Sure. I'll do that right now.」と答えています。Room Dのプロジェクターは先週すでに交換済みです。顧客に連絡するのは女性です。<br><br>【スクリプト】<br>Woman: Hi, this is Karen from the sales department. The projector in Room B isn't turning on, and I have a client presentation at two o'clock.<br>Man: I'm sorry about that. I can come and look at it, but I won't be free until two thirty. Room D is open this afternoon, and its projector was replaced last week.<br>Woman: That would work. Could you change my reservation to that room? I'll let my client know.<br>Man: Sure. I'll do that right now.<br>What will the man most likely do next?",
+    "audio": "audio/toeic_style_listening_demo.mp3"
+  }
+]

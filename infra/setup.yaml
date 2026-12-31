@@ -1,0 +1,137 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  First-time account setup for the LMS demo - budget alerts, the role CloudFormation uses to
+  build the demo, and a group that lets an AI assistant look and propose but not apply.
+
+Parameters:
+  Name:
+    Type: String
+    Default: lms-demo
+    AllowedPattern: "[a-z][a-z0-9-]{1,30}[a-z0-9]"
+    Description: Prefix for everything created here. demo.yaml must use the same one.
+  AlertEmail:
+    Type: String
+    Description: Budget alerts are sent here.
+    AllowedPattern: '[^@\s]+@[^@\s]+\.[^@\s]+'
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 30
+    MinValue: 1
+
+Resources:
+  Budget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub "${Name}-monthly"
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref MonthlyBudgetUsd, Unit: USD }
+      NotificationsWithSubscribers:
+        - Notification:
+            { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+        - Notification:
+            { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+
+  # Only CloudFormation can use this role, so nobody has to hold these permissions directly.
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${Name}-deploy"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudformation.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } }
+      Policies:
+        - PolicyName: build-demo
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lightsail:*
+                Resource: "*"
+                Condition: { StringEquals: { "aws:RequestedRegion": !Ref AWS::Region } }
+              - Effect: Allow
+                Action: secretsmanager:GetRandomPassword
+                Resource: "*"
+              - Effect: Allow
+                Action:
+                  - secretsmanager:CreateSecret
+                  - secretsmanager:DeleteSecret
+                  - secretsmanager:DescribeSecret
+                  - secretsmanager:GetSecretValue
+                  - secretsmanager:PutSecretValue
+                  - secretsmanager:TagResource
+                  - secretsmanager:UntagResource
+                  - secretsmanager:UpdateSecret
+                Resource: !Sub arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${Name}/*
+
+  AssistantGroup:
+    Type: AWS::IAM::Group
+    Properties:
+      GroupName: !Sub "${Name}-assistant"
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy
+      Policies:
+        - PolicyName: look-and-propose
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Look
+                Effect: Allow
+                # Lightsail actions are listed one by one on purpose. GetContainerServices,
+                # GetContainerServiceDeployments and GetRelationalDatabaseMasterUserPassword
+                # would return passwords in plain text.
+                Action:
+                  - budgets:ViewBudget
+                  - ce:GetCostAndUsage
+                  - ce:GetCostForecast
+                  - cloudformation:DescribeChangeSet
+                  - cloudformation:DescribeStackEvents
+                  - cloudformation:DescribeStackResources
+                  - cloudformation:DescribeStacks
+                  - cloudformation:GetTemplate
+                  - cloudformation:GetTemplateSummary
+                  - cloudformation:ListChangeSets
+                  - cloudformation:ListStackResources
+                  - cloudformation:ListStacks
+                  - cloudformation:ValidateTemplate
+                  - lightsail:GetContainerImages
+                  - lightsail:GetContainerLog
+                  - lightsail:GetContainerServiceMetricData
+                  - lightsail:GetContainerServicePowers
+                  - lightsail:GetOperation
+                  - lightsail:GetOperations
+                  - lightsail:GetRelationalDatabase
+                  - lightsail:GetRelationalDatabaseBlueprints
+                  - lightsail:GetRelationalDatabaseBundles
+                  - lightsail:GetRelationalDatabaseEvents
+                  - lightsail:GetRelationalDatabaseLogEvents
+                  - lightsail:GetRelationalDatabaseLogStreams
+                  - lightsail:GetRelationalDatabaseMetricData
+                  - lightsail:GetRelationalDatabases
+                  - lightsail:GetRelationalDatabaseSnapshots
+                Resource: "*"
+              - Sid: Propose
+                # No ExecuteChangeSet, UpdateStack or DeleteStack: a person applies changes.
+                Effect: Allow
+                Action:
+                  - cloudformation:CreateChangeSet
+                  - cloudformation:DeleteChangeSet
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${Name}/*
+              - Sid: HandRoleToCloudFormation
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt DeployRole.Arn
+                Condition: { StringEquals: { "iam:PassedToService": cloudformation.amazonaws.com } }
+
+Outputs:
+  DeployRoleArn:
+    Value: !GetAtt DeployRole.Arn
+  AssistantGroupName:
+    Value: !Ref AssistantGroup

@@ -1,0 +1,50 @@
+name: backend
+on:
+  pull_request:
+    paths: [backend/**, infra/**, scripts/validate-it-bank.py, prototype/assets/js/shared/**, prototype/assets/js/drill_IT/results.mjs, prototype/it/**, prototype/language/**, sandbox/dashboard/bkt/**, .github/workflows/backend.yml]
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths: [backend/**, scripts/validate-it-bank.py, prototype/it/**, prototype/language/**, sandbox/dashboard/bkt/**, .github/workflows/backend.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: lms, POSTGRES_PASSWORD: lms }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    env: { DJANGO_DEBUG: "true", DB_PASSWORD: lms }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install -r backend/requirements.txt cfn-lint==1.64.0
+      - run: cfn-lint -r ap-northeast-1 -t infra/*.yaml
+      - run: python manage.py makemigrations --check
+        working-directory: backend
+      - run: python manage.py test
+        working-directory: backend
+      - run: docker build -f backend/Dockerfile -t lms .
+  publish:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, packages: write }
+    env:
+      IMAGE: ghcr.io/okamasaya/wbc-lms:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: docker build -f backend/Dockerfile --label org.opencontainers.image.source=https://github.com/${{ github.repository }} -t "$IMAGE" .
+      - run: docker push "$IMAGE"
+      # A version tag such as v1.0.0 also names the image, for handing over a fixed release.
+      - if: github.ref_type == 'tag'
+        run: |
+          docker tag "$IMAGE" "${IMAGE%:*}:$GITHUB_REF_NAME"
+          docker push "${IMAGE%:*}:$GITHUB_REF_NAME"
