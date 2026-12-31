@@ -4,6 +4,7 @@ Drawing follows prototype/assets/js/drill_IT/bank.mjs (one option from the pool 
 for, three from the other one) and prototype/assets/js/actual/examCore.js (mock exams).
 """
 import random
+from collections import defaultdict
 from datetime import timedelta
 
 from django.db import transaction
@@ -14,6 +15,8 @@ from .models import Exam, Exercise, ExerciseItem, Option, Question
 MAX_COUNT = 200  # N2 alone has 1,821 questions.
 MODES = ("appropriate", "inappropriate", "mixed")
 DIFFICULTY_RANGES = {"easy": (1, 3), "hard": (3, 5)}
+# Saved on every answer. The other columns hold the whole question and never change.
+ANSWER_FIELDS = ("choice", "confidence", "response_time_ms", "answered_at")
 OPPOSITE = {
     Option.Pool.APPROPRIATE: Option.Pool.INAPPROPRIATE,
     Option.Pool.INAPPROPRIATE: Option.Pool.APPROPRIATE,
@@ -135,11 +138,12 @@ def start_actual(user, exam_id, rng=None):
     settings = exam.actual
     if not settings:
         raise DrillError("この試験には模試の設定がありません")
+    available = defaultdict(list)
+    for chapter, pk in exam.questions.filter(active=True).values_list("chapter", "pk"):
+        available[chapter].append(pk)
     ids = []
     for chapter, count in sorted(settings["counts"].items(), key=lambda pair: int(pair[0])):
-        found = list(
-            exam.questions.filter(active=True, chapter=chapter).values_list("pk", flat=True)
-        )
+        found = available[int(chapter)]
         if len(found) < count:
             raise DrillError(f"分類{chapter}の問題が足りません（{count}問必要、{len(found)}問）")
         ids += rng.sample(found, count) if settings["shuffle_questions_within_category"] else found[:count]
@@ -156,7 +160,7 @@ def lock_open_item(exercise, position):
     exercise = Exercise.objects.select_for_update().get(pk=exercise.pk)
     if exercise.finished_at or (exercise.deadline and exercise.deadline <= timezone.now()):
         raise Conflict("この演習は終了しています")
-    return exercise, exercise.items.get(position=position)
+    return exercise, exercise.items.select_related("question").get(position=position)
 
 
 def grade(item):
@@ -188,7 +192,7 @@ def answer_item(exercise, position, choice, confidence=None, response_time_ms=0)
     item.response_time_ms = capped_time(exercise, response_time_ms)
     item.answered_at = timezone.now()
     grade(item)
-    item.save()
+    item.save(update_fields=[*ANSWER_FIELDS, "is_correct"])
     return item
 
 
@@ -211,7 +215,7 @@ def save_progress(exercise, position, changes):
         item.response_time_ms = capped_time(exercise, changes["response_time_ms"])
     if "flagged" in changes:
         item.flagged = changes["flagged"]
-    item.save()
+    item.save(update_fields=[*ANSWER_FIELDS, "flagged"])
     return item
 
 
@@ -219,7 +223,7 @@ def save_progress(exercise, position, changes):
 def save_review(exercise, position, changes):
     """Save the learner's own review, once the explanation has been shown."""
     exercise = Exercise.objects.select_for_update().get(pk=exercise.pk)
-    item = exercise.items.get(position=position)
+    item = exercise.items.select_related("question").get(position=position)
     if not is_revealed(exercise, item):
         raise Conflict("解説を表示してから入力してください")
     for name, value in changes.items():

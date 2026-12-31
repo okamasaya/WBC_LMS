@@ -16,7 +16,7 @@ from ninja.security import django_auth
 from . import services
 from .exam_settings import Difficulty, DrillSettings
 from .mastery import estimate_mastery
-from .models import Exam, Exercise, Question
+from .models import Exam, Exercise, ExerciseItem, Question
 from .results import build_results
 
 # django_auth uses the session cookie and enforces CSRF on every write.
@@ -26,6 +26,11 @@ api = NinjaAPI(title="自作LMS API", version="1.0.0", auth=django_auth)
 @api.exception_handler(services.Conflict)
 def on_conflict(request, exc):
     return api.create_response(request, {"detail": str(exc)}, status=409)
+
+
+@api.exception_handler(ExerciseItem.DoesNotExist)
+def on_missing_item(request, exc):
+    return api.create_response(request, {"detail": "問題がありません"}, status=404)
 
 
 @api.exception_handler(services.DrillError)
@@ -419,7 +424,6 @@ ITEM = "/exercises/{uuid:exercise_id}/items/{int:position}"
 @api.post(ITEM + "/answer", response={200: AnswerOut, 400: Message, 409: Message}, tags=["exercises"], summary="練習の回答を確定し、採点結果と解説を受け取る")
 def answer(request: HttpRequest, exercise_id: UUID, position: int, data: AnswerIn):
     exercise = own_exercise(request, exercise_id)
-    get_object_or_404(exercise.items, position=position)
     item = services.answer_item(exercise, position, **data.dict())
     [mastery] = mastery_out(request.user, item.question.skill_id)
     return 200, {**grade_out(item), "mastery": mastery}
@@ -428,7 +432,6 @@ def answer(request: HttpRequest, exercise_id: UUID, position: int, data: AnswerI
 @api.patch(ITEM + "/progress", response={200: ItemOut, 400: Message, 409: Message}, tags=["exercises"], summary="解答中の途中保存。模試の回答はここへ送る")
 def progress(request: HttpRequest, exercise_id: UUID, position: int, data: ProgressIn):
     exercise = own_exercise(request, exercise_id)
-    get_object_or_404(exercise.items, position=position)
     changes = data.dict(exclude_unset=True)
     return 200, item_out(exercise, services.save_progress(exercise, position, changes))
 
@@ -436,7 +439,6 @@ def progress(request: HttpRequest, exercise_id: UUID, position: int, data: Progr
 @api.patch(ITEM + "/review", response={200: ItemOut, 409: Message}, tags=["exercises"], summary="解説を読んだ後の理解度と復習の印")
 def review(request: HttpRequest, exercise_id: UUID, position: int, data: ReviewIn):
     exercise = own_exercise(request, exercise_id)
-    get_object_or_404(exercise.items, position=position)
     changes = data.dict(exclude_unset=True)
     return 200, item_out(exercise, services.save_review(exercise, position, changes))
 

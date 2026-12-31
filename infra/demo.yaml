@@ -18,6 +18,11 @@ Parameters:
     Type: String
     Default: ""
     Description: Public container image including its tag. Needed on the second run.
+  Power:
+    Type: String
+    Default: micro
+    AllowedValues: [nano, micro, small, medium]
+    Description: Container size. nano and micro have the same CPU; nano has 512 MB instead of 1 GB.
   AllowedHosts:
     Type: String
     Default: ""
@@ -88,7 +93,7 @@ Resources:
     DependsOn: Database
     Properties:
       ServiceName: !Ref Name
-      Power: micro
+      Power: !Ref Power
       Scale: 1
       ContainerServiceDeployment:
         Containers:
@@ -123,7 +128,7 @@ Resources:
             IntervalSeconds: 15
             TimeoutSeconds: 5
             HealthyThreshold: 2
-            # Importing the questions takes about 30 seconds before the app answers.
+            # Starting takes about 10 seconds. Leave room for a slow database connection.
             UnhealthyThreshold: 10
 
 Outputs:

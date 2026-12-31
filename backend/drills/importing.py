@@ -15,18 +15,23 @@ def save_bank(name, exam, questions):
         raise CommandError(f"{clash.question_id} は別の教材 {clash.bank} にあります")
     # Questions dropped from the file stay for old results but are no longer drawn.
     Question.objects.filter(bank=name).exclude(question_id__in=ids).update(active=False)
-    options, keys = [], []
-    for fields in questions:
-        fields = dict(fields)
-        drafts = fields.pop("options")
-        question, _ = Question.objects.update_or_create(
-            question_id=fields.pop("question_id"),
-            defaults={"bank": name, "exam": exam, "active": True, **fields},
-        )
-        keys.append(question.pk)
-        options += [Option(question=question, **draft) for draft in drafts]
+    drafts = [q["options"] for q in questions]
+    rows = [
+        Question(bank=name, exam=exam, active=True, **{k: v for k, v in q.items() if k != "options"})
+        for q in questions
+    ]
+    # One statement instead of three per question: this runs every time the container starts.
+    rows = Question.objects.bulk_create(
+        rows,
+        update_conflicts=True,
+        unique_fields=["question_id"],
+        update_fields=[
+            f.name for f in Question._meta.concrete_fields if f.name not in ("id", "question_id")
+        ],
+    )
     # By key: on a table PostgreSQL has no statistics for, joining on the bank took minutes.
-    Option.objects.filter(question_id__in=keys).delete()
+    Option.objects.filter(question_id__in=[row.pk for row in rows]).delete()
+    options = [Option(question=row, **o) for row, group in zip(rows, drafts) for o in group]
     Option.objects.bulk_create(options)
     # Refresh the statistics now, so the first queries after an import are not slow either.
     with connection.cursor() as cursor:
