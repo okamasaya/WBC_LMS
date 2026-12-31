@@ -88,6 +88,11 @@ class SetupDemoTests(TestCase):
         self.assertTrue(get_user_model().objects.get(username="boss").check_password("pw-for-tests"))
         self.assertEqual(Question.objects.filter(active=True).count(), 59 + 5 + 1821 + 2)
 
+    def test_content_can_be_chosen_per_environment(self):
+        with patch.dict(os.environ, {"LMS_IT_BANKS": str(DEMO), "LMS_FIXED_CONFIGS": "none"}):
+            call_command("setup_demo", stdout=StringIO())
+        self.assertEqual(Question.objects.count(), 5)
+
 
 class ApiTests(DrillTestCase):
     def start(self, **data):

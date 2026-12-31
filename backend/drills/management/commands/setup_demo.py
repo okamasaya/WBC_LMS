@@ -6,8 +6,19 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
 IT = settings.REPO_DIR / "prototype/it/GenAI_Passport/data"
-N2 = settings.REPO_DIR / "prototype/language/JLPT_N2/conf_JLPT_N2_LK.json"
-LISTENING = settings.BASE_DIR / "drills/content"
+IT_BANKS = [IT / "GenAI_pp_1-2-4.json", IT / "polarity_demo_questions.json"]
+FIXED_CONFIGS = [
+    settings.REPO_DIR / "prototype/language/JLPT_N2/conf_JLPT_N2_LK.json",
+    *sorted((settings.BASE_DIR / "drills/content").glob("conf_*.json")),
+]
+
+
+def paths(name, bundled):
+    """Files named in an environment variable, or the bundled ones. "none" loads nothing."""
+    value = os.environ.get(name, "").strip()
+    if value == "none":
+        return []
+    return [p.strip() for p in value.split(",") if p.strip()] or list(map(str, bundled))
 
 
 class Command(BaseCommand):
@@ -15,15 +26,12 @@ class Command(BaseCommand):
 
     def handle(self, **options):
         call_command("migrate", interactive=False, stdout=self.stdout)
-        call_command(
-            "import_bank",
-            str(IT / "GenAI_pp_1-2-4.json"),
-            str(IT / "polarity_demo_questions.json"),
-            stdout=self.stdout,
-        )
-        call_command(
-            "import_fixed", str(N2), *map(str, sorted(LISTENING.glob("conf_*.json"))), stdout=self.stdout
-        )
+        for command, files in (
+            ("import_bank", paths("LMS_IT_BANKS", IT_BANKS)),
+            ("import_fixed", paths("LMS_FIXED_CONFIGS", FIXED_CONFIGS)),
+        ):
+            if files:
+                call_command(command, *files, stdout=self.stdout)
         name = os.environ.get("DEMO_ADMIN_USERNAME")
         password = os.environ.get("DEMO_ADMIN_PASSWORD")
         if name and password and not get_user_model().objects.filter(username=name).exists():

@@ -5,6 +5,11 @@ Description: >-
   address to CloudFormation, so the second run passes it in as DatabaseHost and adds the app.
 
 Parameters:
+  Name:
+    Type: String
+    Default: lms-demo
+    AllowedPattern: "[a-z][a-z0-9-]{1,30}[a-z0-9]"
+    Description: Prefix for everything created here. Also use it as the stack name.
   DatabaseHost:
     Type: String
     Default: ""
@@ -13,6 +18,18 @@ Parameters:
     Type: String
     Default: ""
     Description: Public container image including its tag. Needed on the second run.
+  AllowedHosts:
+    Type: String
+    Default: ""
+    Description: Your own domain names, comma separated. Empty means the address Lightsail assigns.
+  ItBanks:
+    Type: String
+    Default: ""
+    Description: Question banks to load, as paths inside the image. Empty means the bundled ones.
+  FixedConfigs:
+    Type: String
+    Default: ""
+    Description: N2-style settings files to load, as paths inside the image. Empty means the bundled ones.
   DatabaseBlueprint:
     Type: String
     Default: postgres_16
@@ -21,6 +38,7 @@ Parameters:
     Default: micro_2_0
 
 Conditions:
+  HasOwnHosts: !Not [!Equals [!Ref AllowedHosts, ""]]
   HasApp: !Not [!Equals [!Ref DatabaseHost, ""]]
 
 Rules:
@@ -34,19 +52,19 @@ Resources:
   DatabasePassword:
     Type: AWS::SecretsManager::Secret
     Properties:
-      Name: lms-demo/database
+      Name: !Sub "${Name}/database"
       Description: Database password. Generated, never typed by anyone.
       GenerateSecretString: { PasswordLength: 32, ExcludePunctuation: true }
   DjangoKey:
     Type: AWS::SecretsManager::Secret
     Properties:
-      Name: lms-demo/django-key
+      Name: !Sub "${Name}/django-key"
       Description: Django signing key.
       GenerateSecretString: { PasswordLength: 64, ExcludePunctuation: true }
   AdminPassword:
     Type: AWS::SecretsManager::Secret
     Properties:
-      Name: lms-demo/admin
+      Name: !Sub "${Name}/admin"
       Description: First password of the Django user "admin". Read it in the console to sign in.
       GenerateSecretString: { PasswordLength: 20, ExcludePunctuation: true }
 
@@ -55,7 +73,7 @@ Resources:
     DeletionPolicy: Delete
     UpdateReplacePolicy: Delete
     Properties:
-      RelationalDatabaseName: lms-demo-db
+      RelationalDatabaseName: !Sub "${Name}-db"
       RelationalDatabaseBlueprintId: !Ref DatabaseBlueprint
       RelationalDatabaseBundleId: !Ref DatabaseBundle
       MasterDatabaseName: lms
@@ -69,7 +87,7 @@ Resources:
     Condition: HasApp
     DependsOn: Database
     Properties:
-      ServiceName: lms-demo
+      ServiceName: !Ref Name
       Power: micro
       Scale: 1
       ContainerServiceDeployment:
@@ -79,7 +97,13 @@ Resources:
             Command: [sh, start-demo.sh]
             Ports: [{ Port: "8000", Protocol: HTTP }]
             Environment:
-              - { Variable: DJANGO_ALLOWED_HOSTS, Value: !Sub ".${AWS::Region}.cs.amazonlightsail.com" }
+              - Variable: DJANGO_ALLOWED_HOSTS
+                Value: !If
+                  - HasOwnHosts
+                  - !Sub "${AllowedHosts},.${AWS::Region}.cs.amazonlightsail.com"
+                  - !Sub ".${AWS::Region}.cs.amazonlightsail.com"
+              - { Variable: LMS_IT_BANKS, Value: !Ref ItBanks }
+              - { Variable: LMS_FIXED_CONFIGS, Value: !Ref FixedConfigs }
               - Variable: DJANGO_SECRET_KEY
                 Value: !Sub "{{resolve:secretsmanager:${DjangoKey}:SecretString}}"
               - { Variable: DB_HOST, Value: !Ref DatabaseHost }

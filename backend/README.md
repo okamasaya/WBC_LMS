@@ -71,6 +71,7 @@ DJANGO_DEBUG=true DB_HOST=localhost DB_USER=lms DB_PASSWORD=... python manage.py
 | `DB_SSLMODE` | 既定は`require` |
 | `DJANGO_HTTPS_ONLY` | 既定はtrue。HTTPSを終端するロードバランサーの後ろで使う前提 |
 | `DEMO_ADMIN_USERNAME` `DEMO_ADMIN_PASSWORD` | `setup_demo`が作る管理者。いない場合だけ作る |
+| `LMS_IT_BANKS` `LMS_FIXED_CONFIGS` | `setup_demo`が取り込む教材。コンテナ内のパスをカンマ区切りで指定する。空なら同梱の全教材、`none`なら取り込まない |
 | `DJANGO_DEBUG` | 手元だけでtrueにする |
 
 死活監視は`/healthz`です。DBには接続しません。

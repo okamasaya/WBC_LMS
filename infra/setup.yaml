@@ -4,6 +4,11 @@ Description: >-
   build the demo, and a group that lets an AI assistant look and propose but not apply.
 
 Parameters:
+  Name:
+    Type: String
+    Default: lms-demo
+    AllowedPattern: "[a-z][a-z0-9-]{1,30}[a-z0-9]"
+    Description: Prefix for everything created here. demo.yaml must use the same one.
   AlertEmail:
     Type: String
     Description: Budget alerts are sent here.
@@ -18,7 +23,7 @@ Resources:
     Type: AWS::Budgets::Budget
     Properties:
       Budget:
-        BudgetName: lms-demo-monthly
+        BudgetName: !Sub "${Name}-monthly"
         BudgetType: COST
         TimeUnit: MONTHLY
         BudgetLimit: { Amount: !Ref MonthlyBudgetUsd, Unit: USD }
@@ -34,7 +39,7 @@ Resources:
   DeployRole:
     Type: AWS::IAM::Role
     Properties:
-      RoleName: lms-demo-deploy
+      RoleName: !Sub "${Name}-deploy"
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
         Statement:
@@ -64,12 +69,12 @@ Resources:
                   - secretsmanager:TagResource
                   - secretsmanager:UntagResource
                   - secretsmanager:UpdateSecret
-                Resource: !Sub arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:lms-demo/*
+                Resource: !Sub arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${Name}/*
 
   AssistantGroup:
     Type: AWS::IAM::Group
     Properties:
-      GroupName: lms-demo-assistant
+      GroupName: !Sub "${Name}-assistant"
       ManagedPolicyArns:
         - !Sub arn:${AWS::Partition}:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy
       Policies:
@@ -118,7 +123,7 @@ Resources:
                 Action:
                   - cloudformation:CreateChangeSet
                   - cloudformation:DeleteChangeSet
-                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/lms-demo/*
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${Name}/*
               - Sid: HandRoleToCloudFormation
                 Effect: Allow
                 Action: iam:PassRole
