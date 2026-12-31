@@ -1,0 +1,21 @@
+# Local trial of the backend. Not for production: the passwords here are public.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: lms
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD: lms
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lms"]
+      interval: 2s
+      retries: 30
+  web:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DJANGO_DEBUG: "true"
+      DB_HOST: db
+      DB_PASSWORD: lms
+    depends_on:
+      db: { condition: service_healthy }

@@ -1,0 +1,6 @@
+.git
+**/.DS_Store
+**/__pycache__
+**/.venv
+backend/staticfiles
+sandbox
