@@ -17,16 +17,40 @@
 docker compose up --build
 ```
 
-- API仕様（画面担当に渡すもの）: http://127.0.0.1:8000/api/v1/docs （JSONは`/api/v1/openapi.json`）
+- 動作確認の画面: http://127.0.0.1:8000/static/check/index.html
+- API仕様（画面担当に渡すもの）: http://127.0.0.1:8000/api/v1/docs （同じ内容のファイルは[openapi.json](openapi.json)）
 - 管理画面: http://127.0.0.1:8000/admin/
+
+2026年12月31日より前の開発版を動かしたことがある場合は、先に`docker compose down -v`で古いDBを消してください。手元の回答履歴も消えます。
 
 ## 演習の流れ
 
-1. `GET /auth/csrf`でCookieを受け取り、以後のPOSTでは`csrftoken`の値を`X-CSRFToken`ヘッダーに入れる。ログイン後は値が変わるので読み直す。
-2. `POST /auth/login`でログインする。
-3. `POST /exercises`で出題する。問題文、4択、並び順はこの時点で固定され、保存される。
-4. `POST /exercises/{id}/items/{position}/answer`に表示順の番号（1〜4）を送ると、正誤、解説、更新後の理解度が返る。最初の回答で確定する。
-5. `POST /exercises/{id}/finish`で終える。未回答の問題の正解もここで返る。
+共通の準備として、`GET /auth/csrf`でCookieを受け取り、以後の書き込みでは`csrftoken`の値を`X-CSRFToken`ヘッダーに入れます。ログイン後は値が変わるので読み直します。`GET /exams`で、試験、分類、選べる問題数と難易度、模試の有無が分かります。
+
+| | 練習 | 模試 |
+| --- | --- | --- |
+| 始める | `POST /exercises`（分類、難易度、問題数、出題方式） | `POST /actual-exercises`（設定の配分と制限時間で固定） |
+| 回答 | `POST …/items/{番号}/answer`。その場で採点し、解説と理解度を返す。変更不可 | `PATCH …/items/{番号}/progress`。終了まで変更できる。正誤は返さない |
+| 終了 | `POST …/finish` | `POST …/finish`。期限を過ぎると、画面を閉じていても自動で採点する |
+| 正解と解説 | 回答後 | 終了後 |
+| 理解度推定への反映 | 回答ごと | 終了後にまとめて |
+
+- 出題した問題文、4択、並び順は開始時に保存します。`GET /exercises?finished=false`で途中の演習を探し、`GET /exercises/{id}`で続きから再開できます。
+- 解説を読んだ後の理解度（0〜3）と復習の印は`PATCH …/items/{番号}/review`に送ります。
+- 残り時間は`remaining_seconds`に合わせます。端末の時計は使いません。
+- `GET /exercises/{id}/results`は、既存の`resultReport.js`、`resultOutput.js`、`drill_IT/results.mjs`の`exportFile`にそのまま渡せる結果データです。レポートとCSVは今の画面の部品で作れます。
+
+### サーバーなしで画面を確認する
+
+GitHub Pagesでは、DjangoとDBは動きません。代わりに、実際の応答を記録した見本データで動く[drills/static/check/](drills/static/check/)を用意しました。
+
+- `api.mjs`: APIを呼ぶ最小の部品。画面でそのまま使える
+- `mock.mjs`: 同じ呼び方で見本データを返す部品。本物との違いはファイルの先頭に書いてある
+- `index.html`: 動作確認用の画面。`?api=mock`か`?api=server`で接続先を変えられる
+
+手元では、リポジトリのルートで`python3 -m http.server 8000`を実行し、`/backend/drills/static/check/`を開きます。
+
+APIを変えたら、`setup_demo`の後に`python manage.py export_samples`で`openapi.json`と見本データを更新します。古いままだとテストが失敗します。
 
 抽出規則は既存の`prototype/assets/js/drill_IT/bank.mjs`と同じです。適切を問う回は適切1＋不適切3、不適切を問う回は不適切1＋適切3、通常型は正解1＋不正解3です。
 
@@ -48,6 +72,8 @@ docker compose up --build
 
 `import_bank`はIT教材（`it-polarity-pool` v0.2.0）、`import_fixed`はN2形式の教材を取り込みます。`setup_demo`は、DBの更新と全教材の取り込みをまとめて行います。
 
+模試と練習の設定は、N2形式の設定JSON（`schemaVersion: 2`）から取り込みます。項目は[docs/standard/configuration.md](../docs/standard/configuration.md)と同じで、不正な値や問題不足は取り込み時にエラーになります。
+
 IT教材は同じファイル名、N2形式は同じ`examId`でもう一度実行すると更新になります。ファイルから消えた問題は出題されなくなりますが、過去の結果は残ります。検査は`scripts/validate-it-bank.py`と共通です。
 
 ## テスト
@@ -59,6 +85,8 @@ cd backend
 python -m pip install -r requirements.txt
 DJANGO_DEBUG=true DB_HOST=localhost DB_USER=lms DB_PASSWORD=... python manage.py test
 ```
+
+結果データを既存のJavaScriptと照合するテストにはNode.jsが必要です。ない環境では省略されます。
 
 ## 環境変数
 

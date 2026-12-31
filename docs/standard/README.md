@@ -70,4 +70,6 @@ scripts/check-standard.sh --browser
 
 CSSの責務・テーマ変数・表示確認は [共通CSSとモード別CSS](styles.md) を参照してください。
 
+サーバー版への移行: [移行の一覧](server-migration.md)
+
 詳細: [設定](configuration.md) / [Actual](actual.md) / [結果・レポート](results.md) / [drillの分割経緯](drill-history.md)

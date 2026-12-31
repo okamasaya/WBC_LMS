@@ -1,0 +1,3289 @@
+{
+ "exams": [
+  {
+   "exam_id": "GENAI_PASSPORT",
+   "title": "生成AIパスポート",
+   "exam_type": "IT",
+   "exam_level": "",
+   "has_polarity": true,
+   "drill": {
+    "question_counts": [
+     "all"
+    ],
+    "default_question_count": "all",
+    "difficulty_modes": [
+     "all"
+    ],
+    "default_difficulty_mode": "all",
+    "allow_category_selection": true,
+    "record_confidence": true,
+    "allow_confidence_toggle": true,
+    "shuffle_questions": true,
+    "shuffle_options": true
+   },
+   "actual": null,
+   "categories": [
+    {
+     "category_lv1": "第1章",
+     "category_lv2": "",
+     "category_lv3": "",
+     "skill_id": "GENAI_PASSPORT_CH01",
+     "skill_name": "第1章",
+     "question_count": 21,
+     "easy_count": 0,
+     "hard_count": 0
+    },
+    {
+     "category_lv1": "第2章",
+     "category_lv2": "",
+     "category_lv3": "",
+     "skill_id": "GENAI_PASSPORT_CH02",
+     "skill_name": "第2章",
+     "question_count": 22,
+     "easy_count": 0,
+     "hard_count": 0
+    },
+    {
+     "category_lv1": "第4章",
+     "category_lv2": "",
+     "category_lv3": "",
+     "skill_id": "GENAI_PASSPORT_CH04",
+     "skill_name": "第4章",
+     "question_count": 21,
+     "easy_count": 0,
+     "hard_count": 0
+    }
+   ]
+  },
+  {
+   "exam_id": "JLPT_N2_LISTENING_DEMO",
+   "title": "JLPT N2 聴解デモ（1問）",
+   "exam_type": "",
+   "exam_level": "",
+   "has_polarity": false,
+   "drill": {
+    "question_counts": [
+     "all"
+    ],
+    "default_question_count": "all",
+    "difficulty_modes": [
+     "all"
+    ],
+    "default_difficulty_mode": "all",
+    "allow_category_selection": true,
+    "record_confidence": true,
+    "allow_confidence_toggle": true,
+    "shuffle_questions": true,
+    "shuffle_options": true
+   },
+   "actual": null,
+   "categories": [
+    {
+     "category_lv1": "聴解",
+     "category_lv2": "課題理解",
+     "category_lv3": "課題理解",
+     "skill_id": "SK_JLPT_N2_LS_TASK",
+     "skill_name": "聴解・課題理解",
+     "question_count": 1,
+     "easy_count": 1,
+     "hard_count": 1
+    }
+   ]
+  },
+  {
+   "exam_id": "JLPT_N2_LK",
+   "title": "JLPT N2 言語知識",
+   "exam_type": "JLPT",
+   "exam_level": "N2",
+   "has_polarity": false,
+   "drill": {
+    "question_counts": [
+     10,
+     30,
+     50
+    ],
+    "default_question_count": 10,
+    "difficulty_modes": [
+     "all",
+     "easy",
+     "hard"
+    ],
+    "default_difficulty_mode": "all",
+    "allow_category_selection": true,
+    "record_confidence": true,
+    "allow_confidence_toggle": true,
+    "shuffle_questions": true,
+    "shuffle_options": true
+   },
+   "actual": {
+    "time_limit_minutes": 40.0,
+    "question_count": 30,
+    "record_confidence": true
+   },
+   "categories": [
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "文字",
+     "category_lv3": "漢字読み",
+     "skill_id": "SK_JLPT_N2_LK_CH_KANJI_READING",
+     "skill_name": "文字・漢字読み",
+     "question_count": 376,
+     "easy_count": 246,
+     "hard_count": 234
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "文字",
+     "category_lv3": "表記",
+     "skill_id": "SK_JLPT_N2_LK_CH_ORTHOGRAPHY",
+     "skill_name": "文字・表記",
+     "question_count": 353,
+     "easy_count": 224,
+     "hard_count": 233
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "語彙",
+     "category_lv3": "語形成",
+     "skill_id": "SK_JLPT_N2_LK_VO_WORD_FORMATION",
+     "skill_name": "語彙・語形成",
+     "question_count": 82,
+     "easy_count": 82,
+     "hard_count": 35
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "語彙",
+     "category_lv3": "文脈規定",
+     "skill_id": "SK_JLPT_N2_LK_VO_CONTEXT",
+     "skill_name": "語彙・文脈規定",
+     "question_count": 120,
+     "easy_count": 120,
+     "hard_count": 65
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "語彙",
+     "category_lv3": "言い換え類義",
+     "skill_id": "SK_JLPT_N2_LK_VO_PARAPHRASE",
+     "skill_name": "語彙・言い換え類義",
+     "question_count": 96,
+     "easy_count": 96,
+     "hard_count": 50
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "語彙",
+     "category_lv3": "用法",
+     "skill_id": "SK_JLPT_N2_LK_VO_USAGE",
+     "skill_name": "語彙・用法",
+     "question_count": 95,
+     "easy_count": 95,
+     "hard_count": 54
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "文法",
+     "category_lv3": "文の文法1",
+     "skill_id": "SK_JLPT_N2_LK_GR_SENTENCE_1",
+     "skill_name": "文法・文の文法1",
+     "question_count": 299,
+     "easy_count": 189,
+     "hard_count": 178
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "文法",
+     "category_lv3": "文の文法2",
+     "skill_id": "SK_JLPT_N2_LK_GR_SENTENCE_2",
+     "skill_name": "文法・文の文法2",
+     "question_count": 243,
+     "easy_count": 161,
+     "hard_count": 154
+    },
+    {
+     "category_lv1": "言語知識",
+     "category_lv2": "文法",
+     "category_lv3": "文章の文法",
+     "skill_id": "SK_JLPT_N2_LK_GR_TEXT",
+     "skill_name": "文法・文章の文法",
+     "question_count": 157,
+     "easy_count": 100,
+     "hard_count": 114
+    }
+   ]
+  },
+  {
+   "exam_id": "TOEIC_STYLE_LISTENING_DEMO",
+   "title": "TOEIC形式 リスニングデモ（1問）",
+   "exam_type": "",
+   "exam_level": "",
+   "has_polarity": false,
+   "drill": {
+    "question_counts": [
+     "all"
+    ],
+    "default_question_count": "all",
+    "difficulty_modes": [
+     "all"
+    ],
+    "default_difficulty_mode": "all",
+    "allow_category_selection": true,
+    "record_confidence": true,
+    "allow_confidence_toggle": true,
+    "shuffle_questions": true,
+    "shuffle_options": true
+   },
+   "actual": null,
+   "categories": [
+    {
+     "category_lv1": "聴解",
+     "category_lv2": "会話問題",
+     "category_lv3": "会話問題",
+     "skill_id": "SK_TOEIC_LS_CONVERSATION",
+     "skill_name": "リスニング・会話問題",
+     "question_count": 1,
+     "easy_count": 1,
+     "hard_count": 1
+    }
+   ]
+  }
+ ],
+ "drill": {
+  "start": {
+   "id": "3ce21479-c4f1-485b-8775-3c427e2209e2",
+   "exam_id": "GENAI_PASSPORT",
+   "exam_title": "生成AIパスポート",
+   "kind": "drill",
+   "mode": "mixed",
+   "difficulty": "all",
+   "record_confidence": true,
+   "created_at": "2026-12-31T05:48:44.708Z",
+   "finished_at": null,
+   "deadline": null,
+   "remaining_seconds": null,
+   "question_count": 3,
+   "answered_count": 0,
+   "correct_count": 0,
+   "skill_scores": null,
+   "items": [
+    {
+     "position": 1,
+     "chapter": 1,
+     "topic": "機械学習における「学習」の定義",
+     "question_text": "機械学習における、パラメータを持つモデルの学習段階の処理として、適切なものを一つ選んでください。",
+     "is_html": false,
+     "audio_url": null,
+     "options": [
+      "訓練データを使い、モデルのパラメータを学習目的に沿って調整する。",
+      "学習済みモデルの結果を正解と比較し、性能指標を計算する。",
+      "学習済みモデルのパラメータを変更せず、新しい入力の予測結果を計算する。",
+      "入力データの欠損値や形式を確認し、学習に使えるように整える。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 2,
+     "chapter": 1,
+     "topic": "CNNの畳み込み処理",
+     "question_text": "画像を扱うCNNの畳み込みの基本的な処理として、適切なものを一つ選んでください。",
+     "is_html": false,
+     "audio_url": null,
+     "options": [
+      "各局所領域の最大値だけを取り出す処理が、畳み込みそのものである。",
+      "画像全体を一つの平均値へ置き換え、その値だけを各画素へ戻す。",
+      "共通のフィルタを画像の各位置へ適用し、局所的な特徴を取り出す。",
+      "画像の位置ごとに独立した重みを用意し、同じフィルタは別の位置へ使わない。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 3,
+     "chapter": 1,
+     "topic": "エキスパートシステムの知識ベース",
+     "question_text": "エキスパートシステムにおける知識ベースの主な役割として、適切なものを一つ選んでください。",
+     "is_html": false,
+     "audio_url": null,
+     "options": [
+      "利用者への画面表示や入力操作だけを管理する。",
+      "判断に使う専門分野の事実や規則を蓄える。",
+      "大量の画像からニューラルネットワークの重みを自動学習する。",
+      "規則を順に適用し、事実から結論を導く処理そのものを実行する。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    }
+   ]
+  },
+  "grades": [
+   {
+    "is_correct": false,
+    "correct_choice": 1,
+    "explanation": "この問での学習は、訓練データを使ってモデルのパラメータを調整する段階です。学習済みモデルによる推論、評価、データの前処理とは役割を区別します。",
+    "options": [
+     {
+      "text": "訓練データを使い、モデルのパラメータを学習目的に沿って調整する。",
+      "explanation": "重みや係数などをデータに基づいて調整する処理が、ここで問う学習段階です。",
+      "pool": "correct",
+      "is_correct": true
+     },
+     {
+      "text": "学習済みモデルの結果を正解と比較し、性能指標を計算する。",
+      "explanation": "これは評価段階の説明です。",
+      "pool": "incorrect",
+      "is_correct": false
+     },
+     {
+      "text": "学習済みモデルのパラメータを変更せず、新しい入力の予測結果を計算する。",
+      "explanation": "これは推論段階の説明です。",
+      "pool": "incorrect",
+      "is_correct": false
+     },
+     {
+      "text": "入力データの欠損値や形式を確認し、学習に使えるように整える。",
+      "explanation": "これはデータの前処理であり、モデルのパラメータを学習する段階そのものではありません。",
+      "pool": "incorrect",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "is_correct": false,
+    "correct_choice": 3,
+    "explanation": "畳み込み層は、学習可能な共通のフィルタを画像の各位置に適用し、局所的な領域との積和などを計算します。位置間の重み共有と局所的な特徴抽出が基本的な特徴です。",
+    "options": [
+     {
+      "text": "各局所領域の最大値だけを取り出す処理が、畳み込みそのものである。",
+      "explanation": "これは最大プーリングの説明です。学習するフィルタによる畳み込みと区別します。",
+      "pool": "incorrect",
+      "is_correct": false
+     },
+     {
+      "text": "画像全体を一つの平均値へ置き換え、その値だけを各画素へ戻す。",
+      "explanation": "局所的なフィルタ演算による特徴抽出とは異なります。",
+      "pool": "incorrect",
+      "is_correct": false
+     },
+     {
+      "text": "共通のフィルタを画像の各位置へ適用し、局所的な特徴を取り出す。",
+      "explanation": "同じフィルタを位置を変えて適用することで、局所的なパターンを検出します。",
+      "pool": "correct",
+      "is_correct": true
+     },
+     {
+      "text": "画像の位置ごとに独立した重みを用意し、同じフィルタは別の位置へ使わない。",
+      "explanation": "標準的な畳み込みでは、同じフィルタの重みを位置間で共有します。",
+      "pool": "incorrect",
+      "is_correct": false
+     }
+    ]
+   },
+   {
+    "is_correct": false,
+    "correct_choice": 2,
+    "explanation": "知識ベースは専門分野の事実や規則などを蓄えます。推論エンジンはそれらを使って結論を導きます。知識を保持する部分と、それを使って推論する部分を区別することが重要です。",
+    "options": [
+     {
+      "text": "利用者への画面表示や入力操作だけを管理する。",
+      "explanation": "ユーザーインターフェースの役割であり、知識ベースの主な役割ではありません。",
+      "pool": "incorrect",
+      "is_correct": false
+     },
+     {
+      "text": "判断に使う専門分野の事実や規則を蓄える。",
+      "explanation": "知識ベースは、推論の材料となる専門知識を保持する部分です。",
+      "pool": "correct",
+      "is_correct": true
+     },
+     {
+      "text": "大量の画像からニューラルネットワークの重みを自動学習する。",
+      "explanation": "学習済みニューラルネットワークの訓練と、専門知識を蓄える知識ベースは別の概念です。",
+      "pool": "incorrect",
+      "is_correct": false
+     },
+     {
+      "text": "規則を順に適用し、事実から結論を導く処理そのものを実行する。",
+      "explanation": "この中心的な役割は推論エンジンが担います。",
+      "pool": "incorrect",
+      "is_correct": false
+     }
+    ]
+   }
+  ],
+  "mastery": {
+   "1": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 1,
+    "correct_count": 1,
+    "p_mastery": 0.5263157894736843,
+    "p_next_correct": 0.5921052631578948,
+    "trend": [
+     0.2,
+     0.5263157894736843
+    ]
+   },
+   "11": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 2,
+    "correct_count": 2,
+    "p_mastery": 0.8200000000000001,
+    "p_next_correct": 0.7830000000000001,
+    "trend": [
+     0.2,
+     0.5263157894736843,
+     0.8200000000000001
+    ]
+   },
+   "111": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 3,
+    "p_mastery": 0.9482758620689655,
+    "p_next_correct": 0.8663793103448276,
+    "trend": [
+     0.2,
+     0.5263157894736843,
+     0.8200000000000001,
+     0.9482758620689655
+    ]
+   },
+   "110": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 2,
+    "p_mastery": 0.44009216589861766,
+    "p_next_correct": 0.5360599078341015,
+    "trend": [
+     0.2,
+     0.5263157894736843,
+     0.8200000000000001,
+     0.44009216589861766
+    ]
+   },
+   "10": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 2,
+    "correct_count": 1,
+    "p_mastery": 0.21612903225806457,
+    "p_next_correct": 0.39048387096774195,
+    "trend": [
+     0.2,
+     0.5263157894736843,
+     0.21612903225806457
+    ]
+   },
+   "101": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 2,
+    "p_mastery": 0.5483271375464684,
+    "p_next_correct": 0.6064126394052045,
+    "trend": [
+     0.2,
+     0.5263157894736843,
+     0.21612903225806457,
+     0.5483271375464684
+    ]
+   },
+   "100": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 1,
+    "p_mastery": 0.13191320455146865,
+    "p_next_correct": 0.33574358295845463,
+    "trend": [
+     0.2,
+     0.5263157894736843,
+     0.21612903225806457,
+     0.13191320455146865
+    ]
+   },
+   "0": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 1,
+    "correct_count": 0,
+    "p_mastery": 0.12903225806451613,
+    "p_next_correct": 0.3338709677419355,
+    "trend": [
+     0.2,
+     0.12903225806451613
+    ]
+   },
+   "01": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 2,
+    "correct_count": 1,
+    "p_mastery": 0.4130434782608696,
+    "p_next_correct": 0.5184782608695653,
+    "trend": [
+     0.2,
+     0.12903225806451613,
+     0.4130434782608696
+    ]
+   },
+   "011": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 2,
+    "p_mastery": 0.7452830188679246,
+    "p_next_correct": 0.7344339622641509,
+    "trend": [
+     0.2,
+     0.12903225806451613,
+     0.4130434782608696,
+     0.7452830188679246
+    ]
+   },
+   "010": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 1,
+    "p_mastery": 0.17720090293453727,
+    "p_next_correct": 0.36518058690744926,
+    "trend": [
+     0.2,
+     0.12903225806451613,
+     0.4130434782608696,
+     0.17720090293453727
+    ]
+   },
+   "00": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 2,
+    "correct_count": 0,
+    "p_mastery": 0.11743341404358354,
+    "p_next_correct": 0.3263317191283293,
+    "trend": [
+     0.2,
+     0.12903225806451613,
+     0.11743341404358354
+    ]
+   },
+   "001": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 1,
+    "p_mastery": 0.39148580968280466,
+    "p_next_correct": 0.504465776293823,
+    "trend": [
+     0.2,
+     0.12903225806451613,
+     0.11743341404358354,
+     0.39148580968280466
+    ]
+   },
+   "000": {
+    "skill_id": "GENAI_PASSPORT_CH01",
+    "skill_name": "第1章",
+    "attempts": 3,
+    "correct_count": 0,
+    "p_mastery": 0.11568874112678587,
+    "p_next_correct": 0.3251976817324108,
+    "trend": [
+     0.2,
+     0.12903225806451613,
+     0.11743341404358354,
+     0.11568874112678587
+    ]
+   }
+  },
+  "results": {
+   "summary": {
+    "dataSchemaVersion": "it-polarity-result/1.1.0",
+    "sessionId": "SESS_3ce21479-c4f1-485b-8775-3c427e2209e2",
+    "studentId": "8",
+    "examId": "GENAI_PASSPORT",
+    "examType": "IT",
+    "examLevel": null,
+    "examTitle": "生成AIパスポート",
+    "mode": "Drill",
+    "useConfidence": true,
+    "difficultyMode": "all",
+    "difficultyModeLabel": "すべて",
+    "selectedCategoryLevel1": "第1章",
+    "selectedCategoryLevel2": "all",
+    "selectedCategoryLevel3": "all",
+    "startAt": "2026-12-31T05:48:44.708Z",
+    "endAt": "2026-12-31T05:48:44.767Z",
+    "totalTimeSec": 0,
+    "totalQuestions": 3,
+    "answeredQuestions": 3,
+    "unansweredQuestions": 0,
+    "correctCount": 0,
+    "incorrectCount": 3,
+    "wrongCount": 3,
+    "scoreRate": 0,
+    "sourceQuestionFiles": "GenAI_pp_1-2-4.json",
+    "createdAt": "2026-12-31T05:48:44.767Z",
+    "questionMode": "standard",
+    "selectedQuestionId": "all",
+    "bankSources": [
+     {
+      "url": "GenAI_pp_1-2-4.json",
+      "format": "it-polarity-pool",
+      "schemaVersion": "0.2.0"
+     }
+    ],
+    "questionTypeCounts": {
+     "standard": 3
+    }
+   },
+   "records": [
+    {
+     "dataSchemaVersion": "it-polarity-result/1.1.0",
+     "sessionId": "SESS_3ce21479-c4f1-485b-8775-3c427e2209e2",
+     "studentId": "8",
+     "examId": "GENAI_PASSPORT",
+     "examType": "IT",
+     "examLevel": null,
+     "examTitle": "生成AIパスポート",
+     "mode": "Drill",
+     "useConfidence": true,
+     "difficultyMode": "all",
+     "resultId": "SESS_3ce21479-c4f1-485b-8775-3c427e2209e2_1",
+     "questionSequence": 1,
+     "questionId": "TMP-Q009",
+     "skillId": "GENAI_PASSPORT_CH01",
+     "skillName": "第1章",
+     "categoryLevel1": "第1章",
+     "categoryLevel2": "機械学習における「学習」の定義",
+     "categoryLevel3": "",
+     "categoryLabel": "第1章 > 機械学習における「学習」の定義",
+     "difficulty": null,
+     "difficultyLabel": "未設定",
+     "questionText": "機械学習における、パラメータを持つモデルの学習段階の処理として、適切なものを一つ選んでください。",
+     "userAnswerDisplayedPosition": 2,
+     "userAnswerText": "学習済みモデルの結果を正解と比較し、性能指標を計算する。",
+     "correctAnswerDisplayedPosition": 1,
+     "correctAnswerText": "訓練データを使い、モデルのパラメータを学習目的に沿って調整する。",
+     "correctAnswerSource": null,
+     "isAnswered": true,
+     "isCorrect": false,
+     "responseTimeMs": 0,
+     "answerTimeSec": 0.0,
+     "elapsedTimeSec": 0.0,
+     "answeredAt": "2026-12-31T05:48:44.728Z",
+     "confidenceLevel": 2,
+     "confidenceLabel": "少し自信がある",
+     "understandingLevel": null,
+     "understandingLabel": "未入力",
+     "reviewFlag": false,
+     "duringExamReviewFlag": false,
+     "explanation": "この問での学習は、訓練データを使ってモデルのパラメータを調整する段階です。学習済みモデルによる推論、評価、データの前処理とは役割を区別します。",
+     "createdAt": "2026-12-31T05:48:44.767Z",
+     "questionType": "standard",
+     "questionMode": "standard",
+     "questionPrefix": null,
+     "selectedInstruction": null,
+     "instructionPosition": null,
+     "bankSource": "GenAI_pp_1-2-4.json",
+     "bankFormat": "it-polarity-pool",
+     "bankSchemaVersion": "0.2.0",
+     "chapter": 1,
+     "topic": "機械学習における「学習」の定義",
+     "commonExplanation": "この問での学習は、訓練データを使ってモデルのパラメータを調整する段階です。学習済みモデルによる推論、評価、データの前処理とは役割を区別します。",
+     "correctOptionId": "TMP-Q009-C02",
+     "selectedOptionId": "TMP-Q009-W03",
+     "selectedPool": "incorrect",
+     "answerConfirmed": true,
+     "displayedOptions": [
+      {
+       "displayedPosition": 1,
+       "optionId": "TMP-Q009-C02",
+       "text": "訓練データを使い、モデルのパラメータを学習目的に沿って調整する。",
+       "pool": "correct",
+       "explanation": "重みや係数などをデータに基づいて調整する処理が、ここで問う学習段階です。",
+       "isCorrect": true
+      },
+      {
+       "displayedPosition": 2,
+       "optionId": "TMP-Q009-W03",
+       "text": "学習済みモデルの結果を正解と比較し、性能指標を計算する。",
+       "pool": "incorrect",
+       "explanation": "これは評価段階の説明です。",
+       "isCorrect": false
+      },
+      {
+       "displayedPosition": 3,
+       "optionId": "TMP-Q009-W01",
+       "text": "学習済みモデルのパラメータを変更せず、新しい入力の予測結果を計算する。",
+       "pool": "incorrect",
+       "explanation": "これは推論段階の説明です。",
+       "isCorrect": false
+      },
+      {
+       "displayedPosition": 4,
+       "optionId": "TMP-Q009-W02",
+       "text": "入力データの欠損値や形式を確認し、学習に使えるように整える。",
+       "pool": "incorrect",
+       "explanation": "これはデータの前処理であり、モデルのパラメータを学習する段階そのものではありません。",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "dataSchemaVersion": "it-polarity-result/1.1.0",
+     "sessionId": "SESS_3ce21479-c4f1-485b-8775-3c427e2209e2",
+     "studentId": "8",
+     "examId": "GENAI_PASSPORT",
+     "examType": "IT",
+     "examLevel": null,
+     "examTitle": "生成AIパスポート",
+     "mode": "Drill",
+     "useConfidence": true,
+     "difficultyMode": "all",
+     "resultId": "SESS_3ce21479-c4f1-485b-8775-3c427e2209e2_2",
+     "questionSequence": 2,
+     "questionId": "TMP-Q019",
+     "skillId": "GENAI_PASSPORT_CH01",
+     "skillName": "第1章",
+     "categoryLevel1": "第1章",
+     "categoryLevel2": "CNNの畳み込み処理",
+     "categoryLevel3": "",
+     "categoryLabel": "第1章 > CNNの畳み込み処理",
+     "difficulty": null,
+     "difficultyLabel": "未設定",
+     "questionText": "画像を扱うCNNの畳み込みの基本的な処理として、適切なものを一つ選んでください。",
+     "userAnswerDisplayedPosition": 1,
+     "userAnswerText": "各局所領域の最大値だけを取り出す処理が、畳み込みそのものである。",
+     "correctAnswerDisplayedPosition": 3,
+     "correctAnswerText": "共通のフィルタを画像の各位置へ適用し、局所的な特徴を取り出す。",
+     "correctAnswerSource": null,
+     "isAnswered": true,
+     "isCorrect": false,
+     "responseTimeMs": 0,
+     "answerTimeSec": 0.0,
+     "elapsedTimeSec": 0.0,
+     "answeredAt": "2026-12-31T05:48:44.741Z",
+     "confidenceLevel": 2,
+     "confidenceLabel": "少し自信がある",
+     "understandingLevel": null,
+     "understandingLabel": "未入力",
+     "reviewFlag": false,
+     "duringExamReviewFlag": false,
+     "explanation": "畳み込み層は、学習可能な共通のフィルタを画像の各位置に適用し、局所的な領域との積和などを計算します。位置間の重み共有と局所的な特徴抽出が基本的な特徴です。",
+     "createdAt": "2026-12-31T05:48:44.767Z",
+     "questionType": "standard",
+     "questionMode": "standard",
+     "questionPrefix": null,
+     "selectedInstruction": null,
+     "instructionPosition": null,
+     "bankSource": "GenAI_pp_1-2-4.json",
+     "bankFormat": "it-polarity-pool",
+     "bankSchemaVersion": "0.2.0",
+     "chapter": 1,
+     "topic": "CNNの畳み込み処理",
+     "commonExplanation": "畳み込み層は、学習可能な共通のフィルタを画像の各位置に適用し、局所的な領域との積和などを計算します。位置間の重み共有と局所的な特徴抽出が基本的な特徴です。",
+     "correctOptionId": "TMP-Q019-C01",
+     "selectedOptionId": "TMP-Q019-W01",
+     "selectedPool": "incorrect",
+     "answerConfirmed": true,
+     "displayedOptions": [
+      {
+       "displayedPosition": 1,
+       "optionId": "TMP-Q019-W01",
+       "text": "各局所領域の最大値だけを取り出す処理が、畳み込みそのものである。",
+       "pool": "incorrect",
+       "explanation": "これは最大プーリングの説明です。学習するフィルタによる畳み込みと区別します。",
+       "isCorrect": false
+      },
+      {
+       "displayedPosition": 2,
+       "optionId": "TMP-Q019-W03",
+       "text": "画像全体を一つの平均値へ置き換え、その値だけを各画素へ戻す。",
+       "pool": "incorrect",
+       "explanation": "局所的なフィルタ演算による特徴抽出とは異なります。",
+       "isCorrect": false
+      },
+      {
+       "displayedPosition": 3,
+       "optionId": "TMP-Q019-C01",
+       "text": "共通のフィルタを画像の各位置へ適用し、局所的な特徴を取り出す。",
+       "pool": "correct",
+       "explanation": "同じフィルタを位置を変えて適用することで、局所的なパターンを検出します。",
+       "isCorrect": true
+      },
+      {
+       "displayedPosition": 4,
+       "optionId": "TMP-Q019-W02",
+       "text": "画像の位置ごとに独立した重みを用意し、同じフィルタは別の位置へ使わない。",
+       "pool": "incorrect",
+       "explanation": "標準的な畳み込みでは、同じフィルタの重みを位置間で共有します。",
+       "isCorrect": false
+      }
+     ]
+    },
+    {
+     "dataSchemaVersion": "it-polarity-result/1.1.0",
+     "sessionId": "SESS_3ce21479-c4f1-485b-8775-3c427e2209e2",
+     "studentId": "8",
+     "examId": "GENAI_PASSPORT",
+     "examType": "IT",
+     "examLevel": null,
+     "examTitle": "生成AIパスポート",
+     "mode": "Drill",
+     "useConfidence": true,
+     "difficultyMode": "all",
+     "resultId": "SESS_3ce21479-c4f1-485b-8775-3c427e2209e2_3",
+     "questionSequence": 3,
+     "questionId": "TMP-Q006",
+     "skillId": "GENAI_PASSPORT_CH01",
+     "skillName": "第1章",
+     "categoryLevel1": "第1章",
+     "categoryLevel2": "エキスパートシステムの知識ベース",
+     "categoryLevel3": "",
+     "categoryLabel": "第1章 > エキスパートシステムの知識ベース",
+     "difficulty": null,
+     "difficultyLabel": "未設定",
+     "questionText": "エキスパートシステムにおける知識ベースの主な役割として、適切なものを一つ選んでください。",
+     "userAnswerDisplayedPosition": 1,
+     "userAnswerText": "利用者への画面表示や入力操作だけを管理する。",
+     "correctAnswerDisplayedPosition": 2,
+     "correctAnswerText": "判断に使う専門分野の事実や規則を蓄える。",
+     "correctAnswerSource": null,
+     "isAnswered": true,
+     "isCorrect": false,
+     "responseTimeMs": 0,
+     "answerTimeSec": 0.0,
+     "elapsedTimeSec": 0.0,
+     "answeredAt": "2026-12-31T05:48:44.754Z",
+     "confidenceLevel": 2,
+     "confidenceLabel": "少し自信がある",
+     "understandingLevel": null,
+     "understandingLabel": "未入力",
+     "reviewFlag": false,
+     "duringExamReviewFlag": false,
+     "explanation": "知識ベースは専門分野の事実や規則などを蓄えます。推論エンジンはそれらを使って結論を導きます。知識を保持する部分と、それを使って推論する部分を区別することが重要です。",
+     "createdAt": "2026-12-31T05:48:44.767Z",
+     "questionType": "standard",
+     "questionMode": "standard",
+     "questionPrefix": null,
+     "selectedInstruction": null,
+     "instructionPosition": null,
+     "bankSource": "GenAI_pp_1-2-4.json",
+     "bankFormat": "it-polarity-pool",
+     "bankSchemaVersion": "0.2.0",
+     "chapter": 1,
+     "topic": "エキスパートシステムの知識ベース",
+     "commonExplanation": "知識ベースは専門分野の事実や規則などを蓄えます。推論エンジンはそれらを使って結論を導きます。知識を保持する部分と、それを使って推論する部分を区別することが重要です。",
+     "correctOptionId": "TMP-Q006-C01",
+     "selectedOptionId": "TMP-Q006-W02",
+     "selectedPool": "incorrect",
+     "answerConfirmed": true,
+     "displayedOptions": [
+      {
+       "displayedPosition": 1,
+       "optionId": "TMP-Q006-W02",
+       "text": "利用者への画面表示や入力操作だけを管理する。",
+       "pool": "incorrect",
+       "explanation": "ユーザーインターフェースの役割であり、知識ベースの主な役割ではありません。",
+       "isCorrect": false
+      },
+      {
+       "displayedPosition": 2,
+       "optionId": "TMP-Q006-C01",
+       "text": "判断に使う専門分野の事実や規則を蓄える。",
+       "pool": "correct",
+       "explanation": "知識ベースは、推論の材料となる専門知識を保持する部分です。",
+       "isCorrect": true
+      },
+      {
+       "displayedPosition": 3,
+       "optionId": "TMP-Q006-W03",
+       "text": "大量の画像からニューラルネットワークの重みを自動学習する。",
+       "pool": "incorrect",
+       "explanation": "学習済みニューラルネットワークの訓練と、専門知識を蓄える知識ベースは別の概念です。",
+       "isCorrect": false
+      },
+      {
+       "displayedPosition": 4,
+       "optionId": "TMP-Q006-W01",
+       "text": "規則を順に適用し、事実から結論を導く処理そのものを実行する。",
+       "pool": "incorrect",
+       "explanation": "この中心的な役割は推論エンジンが担います。",
+       "isCorrect": false
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "TMP-Q009",
+     "question": "機械学習における、パラメータを持つモデルの学習段階の処理として、適切なものを一つ選んでください。",
+     "difficulty": null,
+     "explanation": "この問での学習は、訓練データを使ってモデルのパラメータを調整する段階です。学習済みモデルによる推論、評価、データの前処理とは役割を区別します。",
+     "options": [
+      {
+       "text": "訓練データを使い、モデルのパラメータを学習目的に沿って調整する。",
+       "isCorrect": true,
+       "rationale": "重みや係数などをデータに基づいて調整する処理が、ここで問う学習段階です。"
+      },
+      {
+       "text": "学習済みモデルの結果を正解と比較し、性能指標を計算する。",
+       "isCorrect": false,
+       "rationale": "これは評価段階の説明です。"
+      },
+      {
+       "text": "学習済みモデルのパラメータを変更せず、新しい入力の予測結果を計算する。",
+       "isCorrect": false,
+       "rationale": "これは推論段階の説明です。"
+      },
+      {
+       "text": "入力データの欠損値や形式を確認し、学習に使えるように整える。",
+       "isCorrect": false,
+       "rationale": "これはデータの前処理であり、モデルのパラメータを学習する段階そのものではありません。"
+      }
+     ]
+    },
+    {
+     "id": "TMP-Q019",
+     "question": "画像を扱うCNNの畳み込みの基本的な処理として、適切なものを一つ選んでください。",
+     "difficulty": null,
+     "explanation": "畳み込み層は、学習可能な共通のフィルタを画像の各位置に適用し、局所的な領域との積和などを計算します。位置間の重み共有と局所的な特徴抽出が基本的な特徴です。",
+     "options": [
+      {
+       "text": "各局所領域の最大値だけを取り出す処理が、畳み込みそのものである。",
+       "isCorrect": false,
+       "rationale": "これは最大プーリングの説明です。学習するフィルタによる畳み込みと区別します。"
+      },
+      {
+       "text": "画像全体を一つの平均値へ置き換え、その値だけを各画素へ戻す。",
+       "isCorrect": false,
+       "rationale": "局所的なフィルタ演算による特徴抽出とは異なります。"
+      },
+      {
+       "text": "共通のフィルタを画像の各位置へ適用し、局所的な特徴を取り出す。",
+       "isCorrect": true,
+       "rationale": "同じフィルタを位置を変えて適用することで、局所的なパターンを検出します。"
+      },
+      {
+       "text": "画像の位置ごとに独立した重みを用意し、同じフィルタは別の位置へ使わない。",
+       "isCorrect": false,
+       "rationale": "標準的な畳み込みでは、同じフィルタの重みを位置間で共有します。"
+      }
+     ]
+    },
+    {
+     "id": "TMP-Q006",
+     "question": "エキスパートシステムにおける知識ベースの主な役割として、適切なものを一つ選んでください。",
+     "difficulty": null,
+     "explanation": "知識ベースは専門分野の事実や規則などを蓄えます。推論エンジンはそれらを使って結論を導きます。知識を保持する部分と、それを使って推論する部分を区別することが重要です。",
+     "options": [
+      {
+       "text": "利用者への画面表示や入力操作だけを管理する。",
+       "isCorrect": false,
+       "rationale": "ユーザーインターフェースの役割であり、知識ベースの主な役割ではありません。"
+      },
+      {
+       "text": "判断に使う専門分野の事実や規則を蓄える。",
+       "isCorrect": true,
+       "rationale": "知識ベースは、推論の材料となる専門知識を保持する部分です。"
+      },
+      {
+       "text": "大量の画像からニューラルネットワークの重みを自動学習する。",
+       "isCorrect": false,
+       "rationale": "学習済みニューラルネットワークの訓練と、専門知識を蓄える知識ベースは別の概念です。"
+      },
+      {
+       "text": "規則を順に適用し、事実から結論を導く処理そのものを実行する。",
+       "isCorrect": false,
+       "rationale": "この中心的な役割は推論エンジンが担います。"
+      }
+     ]
+    }
+   ],
+   "reportBaseText": "演習モード: 練習ドリル\n実施日時: 2026/12/31 14:48:44\n総実施時間: 0分0秒\n総合スコア: 0点\n\n■ 分野別正解率\n· 第1章: 0% (0/3)\n\n出題方式: 通常4択\n通常型は完成した問題文に対する正解候補を選びます。切り替え型は内容の適否と、この回に選ぶ正解を区別してください。\n",
+   "mainCatStats": {
+    "第1章": {
+     "total": 3,
+     "correct": 0
+    }
+   }
+  }
+ },
+ "actual": {
+  "start": {
+   "id": "bfd24a36-58df-4c7f-a0ef-337f2df48ff4",
+   "exam_id": "JLPT_N2_LK",
+   "exam_title": "JLPT N2 言語知識",
+   "kind": "actual",
+   "mode": "mixed",
+   "difficulty": "all",
+   "record_confidence": true,
+   "created_at": "2026-12-31T05:48:44.803Z",
+   "finished_at": null,
+   "deadline": "2026-12-31T06:28:44.798Z",
+   "remaining_seconds": 2399.970769,
+   "question_count": 30,
+   "answered_count": 0,
+   "correct_count": 0,
+   "skill_scores": null,
+   "items": [
+    {
+     "position": 1,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "新しい技術が社会全体に<u>普及</u>するには時間がかかります。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "ふきゅう",
+      "ふきゆ",
+      "ほきゅう",
+      "ぶきゅう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 2,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "急な気候の変動により、農作物の収穫に<u>影響</u>が出た。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "えいきょう",
+      "えいこう",
+      "かんきょう",
+      "かんこう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 3,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "事故の計画的な回避策を<u>模索</u>する。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "もさく",
+      "ぼさく",
+      "もさくう",
+      "ぼさくう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 4,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "彼はとても<u>謙虚</u>な人柄で、誰からも好かれています。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "けんきょ",
+      "げんきょ",
+      "けんきょう",
+      "げんきょう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 5,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "契約の内容を<u>確認</u>する。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "かくにん",
+      "がくにん",
+      "かくれん",
+      "がくれん"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 6,
+     "chapter": 2,
+     "topic": "文字・表記",
+     "question_text": "期間限定のグッズは、公式サイトのみで<u>はんばい</u>されている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "販売",
+      "販買",
+      "半売",
+      "半買"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 7,
+     "chapter": 2,
+     "topic": "文字・表記",
+     "question_text": "クレームには誠実に<u>たいおう</u>することが信頼につながる。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "対応",
+      "待応",
+      "帯応",
+      "対往"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 8,
+     "chapter": 2,
+     "topic": "文字・表記",
+     "question_text": "パスポートは本人であることを<u>しょうめい</u>する公的な書類である。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "証明",
+      "照明",
+      "証名",
+      "照名"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 9,
+     "chapter": 3,
+     "topic": "語彙・語形成",
+     "question_text": "事故の原因については、まだ調べる必要があり、 ______ 解決のままだ。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "不",
+      "非",
+      "未",
+      "無"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 10,
+     "chapter": 3,
+     "topic": "語彙・語形成",
+     "question_text": "最近は、環境保護（かんきょうほご）のために______製品（せいひん）を買う人が増（ふ）えている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "再利用",
+      "再使用",
+      "再生活",
+      "再生産"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 11,
+     "chapter": 3,
+     "topic": "語彙・語形成",
+     "question_text": "この容器は（ ______ ）分解が可能な素材で作られている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "生分解",
+      "生分解性",
+      "生分解化",
+      "生分解感"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 12,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "友達（ともだち）の急な呼び出しに、______駆けつけた。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "慌てて",
+      "うっかり",
+      "すっきり",
+      "しっかり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 13,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "急な雨に降られて、（ ______ ）濡れてしまった。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "びしょびしょ",
+      "あっさり",
+      "うっすら",
+      "うっかり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 14,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "彼の誠実な対応によって、顧客の不信感は ______ 解消された。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "徐々に",
+      "めったに",
+      "一概に",
+      "むしろ"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 15,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "今回のプロジェクトの成功は、チーム全員の協力の______だ。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "たまもの",
+      "あしからず",
+      "うとうと",
+      "すんなり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 16,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "渋滞（じゅうたい）を避（さ）けるために、______を選（えら）んで運転（うんてん）した。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "回りくどい",
+      "遠回りな",
+      "回り道",
+      "迂回"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 17,
+     "chapter": 5,
+     "topic": "語彙・言い換え類義",
+     "question_text": "古い習慣（しゅうかん）を<u>取り払う</u>。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "取り除く",
+      "受け入れる",
+      "維持する",
+      "評価する"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 18,
+     "chapter": 5,
+     "topic": "語彙・言い換え類義",
+     "question_text": "彼の主張は論理的で、非常に <u>説得力</u> がある。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "納得させる力",
+      "威圧する力",
+      "感動させる力",
+      "変化させる力"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 19,
+     "chapter": 5,
+     "topic": "語彙・言い換え類義",
+     "question_text": "会議の時間を<u>変更</u>した。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "ずらした",
+      "はぶいた",
+      "ひかえた",
+      "あきらめた"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 20,
+     "chapter": 6,
+     "topic": "語彙・用法",
+     "question_text": "<u>引き受ける</u>",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "依頼された講演会の講師を、喜んで引き受けることにした。",
+      "荷物が重すぎたので、車の中にカバンを引き受けた。",
+      "雨が急に降り出したので、持っていた傘を引き受けて差した。",
+      "友達の家を訪問するために、事前に連絡を引き受けた。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 21,
+     "chapter": 6,
+     "topic": "語彙・用法",
+     "question_text": "<u>めっきり</u>",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "朝晩はめっきり涼しくなり、秋の訪れを感じる。",
+      "彼はめっきり走るのが速くて、クラスで一番だ。",
+      "荷物が重いので、めっきり持って運んだ。",
+      "明日は大事なテストがあるので、めっきり勉強した。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 22,
+     "chapter": 6,
+     "topic": "語彙・用法",
+     "question_text": "<u>改める</u>",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "遅刻が多いので、生活習慣を改める必要がある。",
+      "古くなった服装を新しいデザインに改めた。",
+      "新しく購入した家具の位置を改めた。",
+      "友達の電話番号をメモ帳に改めた。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 23,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "明日は大事な面接がある ______ 、今夜は早く寝ることにする。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "からには",
+      "ついでに",
+      "と共に",
+      "に際して"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 24,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "たとえどれほどの犠牲を払う ______ 、我々はこの計画を最後まで完遂しなければならない。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "ことになろうとも",
+      "ことになるとはいえ",
+      "ことになるとすれば",
+      "ことになりそうにない"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 25,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "この難しいプロジェクトを成功させられる人は、経験豊富な彼を ______ ほかにいない。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "おいて",
+      "限って",
+      "とおして",
+      "めざして"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 26,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "このホテルは価格が高い（ ______ ）、サービスの質も高い。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "だけに",
+      "に反して",
+      "にあたって",
+      "に際して"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 27,
+     "chapter": 8,
+     "topic": "文法・文の文法2",
+     "question_text": "______ ______ __★__ ______ 、彼は計画を変えなかった。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "困難が",
+      "立ちはだかろうと",
+      "目の前に",
+      "いくら"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 28,
+     "chapter": 8,
+     "topic": "文法・文の文法2",
+     "question_text": "彼は ______ ______ __★__ ______ 合格することができた。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "努力の",
+      "甲斐があって",
+      "見事に",
+      "厳しい"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 29,
+     "chapter": 9,
+     "topic": "文法・文章の文法",
+     "question_text": "文章中の [ 1798 ] に入る最も適切なものを選びなさい。<br><br>【文章】<br>読書は知的な好奇心を刺激し、思考力を養うために非常に効果的である。[ 1798 ] 、忙しい毎日の中で読書の時間を確保することは容易ではない。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "しかし",
+      "だから",
+      "例えば",
+      "また"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    },
+    {
+     "position": 30,
+     "chapter": 9,
+     "topic": "文法・文章の文法",
+     "question_text": "最近は環境問題への関心が高まっている。多くの企業がエコ活動に取り組んでいる。（ ______ ）、個人でもゴミの分別の意識が上がっている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "また",
+      "なぜなら",
+      "しかし",
+      "つまり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": null
+    }
+   ]
+  },
+  "finished": {
+   "id": "bfd24a36-58df-4c7f-a0ef-337f2df48ff4",
+   "exam_id": "JLPT_N2_LK",
+   "exam_title": "JLPT N2 言語知識",
+   "kind": "actual",
+   "mode": "mixed",
+   "difficulty": "all",
+   "record_confidence": true,
+   "created_at": "2026-12-31T05:48:44.803Z",
+   "finished_at": "2026-12-31T05:48:44.834Z",
+   "deadline": "2026-12-31T06:28:44.798Z",
+   "remaining_seconds": null,
+   "question_count": 30,
+   "answered_count": 0,
+   "correct_count": 0,
+   "skill_scores": [
+    {
+     "skill_id": "SK_JLPT_N2_LK_CH_KANJI_READING",
+     "skill_name": "文字・漢字読み",
+     "question_count": 5,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_CH_ORTHOGRAPHY",
+     "skill_name": "文字・表記",
+     "question_count": 3,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_VO_WORD_FORMATION",
+     "skill_name": "語彙・語形成",
+     "question_count": 3,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_VO_CONTEXT",
+     "skill_name": "語彙・文脈規定",
+     "question_count": 5,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_VO_PARAPHRASE",
+     "skill_name": "語彙・言い換え類義",
+     "question_count": 3,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_VO_USAGE",
+     "skill_name": "語彙・用法",
+     "question_count": 3,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_GR_SENTENCE_1",
+     "skill_name": "文法・文の文法1",
+     "question_count": 4,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_GR_SENTENCE_2",
+     "skill_name": "文法・文の文法2",
+     "question_count": 2,
+     "correct_count": 0
+    },
+    {
+     "skill_id": "SK_JLPT_N2_LK_GR_TEXT",
+     "skill_name": "文法・文章の文法",
+     "question_count": 2,
+     "correct_count": 0
+    }
+   ],
+   "items": [
+    {
+     "position": 1,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "新しい技術が社会全体に<u>普及</u>するには時間がかかります。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "ふきゅう",
+      "ふきゆ",
+      "ほきゅう",
+      "ぶきゅう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「普及」の正しい読み方は「ふきゅう」です。<br>「普」は「あまね（く）」で「ふ」、「及」は「およ（ぶ）」で「きゅう」。「ぶきゅう」ではありません。<br>「普及」は、広く世の中（よのなか）に行き渡（わた）ることです。<br>正確（せいかく）に読める人は多くありません。差（さ）をつけられる語です。",
+      "options": [
+       {
+        "text": "ふきゅう",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "ふきゆ",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "ほきゅう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "ぶきゅう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 2,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "急な気候の変動により、農作物の収穫に<u>影響</u>が出た。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "えいきょう",
+      "えいこう",
+      "かんきょう",
+      "かんこう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「影響」の正しい読み方は「えいきょう」です。<br>「影」は「かげ」で「えい」。「環（かん）」ではありません。<br>「影響」は、あるものが他のものに及（およ）ぼす働きのことです。<br>日本生活で頻繁に出る語。自然に使えるまで何度も練習しましょう。",
+      "options": [
+       {
+        "text": "えいきょう",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "えいこう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "かんきょう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "かんこう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 3,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "事故の計画的な回避策を<u>模索</u>する。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "もさく",
+      "ぼさく",
+      "もさくう",
+      "ぼさくう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「模索」の正しい読み方は「もさく」です。<br>「模」は「規模（きぼ）」「模型（もけい）」の「模」で、濁（にご）らず「も」。<br>「模索」は、手探（てさぐ）りでよい方法を探すことです。<br>事故（じこ）や危険（きけん）に関わる大事な語。正しく言えるようにしましょう。",
+      "options": [
+       {
+        "text": "もさく",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "ぼさく",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "もさくう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "ぼさくう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 4,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "彼はとても<u>謙虚</u>な人柄で、誰からも好かれています。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "けんきょ",
+      "げんきょ",
+      "けんきょう",
+      "げんきょう"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「謙虚」の正しい読み方は「けんきょ」です。<br>「謙」は濁（にご）らず「けん」、「虚」は「きょ」で伸（の）ばしません。<br>「謙虚」は、いばらずに素直（すなお）な態度をとることです。<br>よく見かけるから、必ず覚えておきましょう。",
+      "options": [
+       {
+        "text": "けんきょ",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "げんきょ",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "けんきょう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "げんきょう",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 5,
+     "chapter": 1,
+     "topic": "文字・漢字読み",
+     "question_text": "契約の内容を<u>確認</u>する。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "かくにん",
+      "がくにん",
+      "かくれん",
+      "がくれん"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「確認」の正しい読み方は「かくにん」です。<br>「確」は「たし（か）」で濁（にご）らず「かく」、「認」は「みと（める）」で「にん」。<br>「確認」は、確かめて間違いがないか調べることです。<br>日本生活で頻繁に出る語。自然に使えるまで何度も練習しましょう。",
+      "options": [
+       {
+        "text": "かくにん",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "がくにん",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "かくれん",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "がくれん",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 6,
+     "chapter": 2,
+     "topic": "文字・表記",
+     "question_text": "期間限定のグッズは、公式サイトのみで<u>はんばい</u>されている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "販売",
+      "販買",
+      "半売",
+      "半買"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「はんばい」の正しい漢字は「販売」です。<br>「販」は「市販（しはん）」の「販」。「半」「買」ではありません。<br>ここは期間限定の品が公式サイトだけで売られている、という文です。<br>「〜のみで販売」は案内文の決まった形。会話なら「そこでしか買えない」です。ここは落とせない問題です。",
+      "options": [
+       {
+        "text": "販売",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "販買",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "半売",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "半買",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 7,
+     "chapter": 2,
+     "topic": "文字・表記",
+     "question_text": "クレームには誠実に<u>たいおう</u>することが信頼につながる。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "対応",
+      "待応",
+      "帯応",
+      "対往"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「たいおう」の正しい漢字は「対応」です。<br>「応」は「こた（える）」。「往（おう）」は行き来するという別の字です。<br>ここはクレームに誠実（せいじつ）に応じることが信頼（しんらい）を生む、という文です。<br>どの場面でも使える、大事な言葉です。ここは必ずできるようにしましょう。",
+      "options": [
+       {
+        "text": "対応",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "待応",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "帯応",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "対往",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 8,
+     "chapter": 2,
+     "topic": "文字・表記",
+     "question_text": "パスポートは本人であることを<u>しょうめい</u>する公的な書類である。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "証明",
+      "照明",
+      "証名",
+      "照名"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「しょうめい」の正しい漢字は「証明」です。<br>「証」は「あかし」、「明」は「あき（らか）」。「証名」という組み合わせはありません。<br>「公的（こうてき）な書類」には住民票（じゅうみんひょう）や戸籍謄本（こせきとうほん）もあり、どれも本人を証明します。<br>上級（じょうきゅう）レベルの語彙（ごい）。読めたら大（おお）きな自信（じしん）になります。",
+      "options": [
+       {
+        "text": "証明",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "照明",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "証名",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "照名",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 9,
+     "chapter": 3,
+     "topic": "語彙・語形成",
+     "question_text": "事故の原因については、まだ調べる必要があり、 ______ 解決のままだ。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "不",
+      "非",
+      "未",
+      "無"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 3,
+      "explanation": "「未」が入ります。<br>未来の「未」。まだ状態に至っていない、将来の状態を表す接頭語。<br>予期しない出来事への対応と予防が重要です。<br>いちばん基本の語です。ここは必ず正解しましょう！",
+      "options": [
+       {
+        "text": "不",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "非",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "未",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "無",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 10,
+     "chapter": 3,
+     "topic": "語彙・語形成",
+     "question_text": "最近は、環境保護（かんきょうほご）のために______製品（せいひん）を買う人が増（ふ）えている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "再利用",
+      "再使用",
+      "再生活",
+      "再生産"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「再利用」が入ります。<br>接辞や語の組み合わせで、複雑な意味の語が生まれます。<br>接辞の意味をしっかり理解することが、解答のポイントです。<br>実務的で応用性の高い言葉。様々な場面での使い分けが求められます。",
+      "options": [
+       {
+        "text": "再利用",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "再使用",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "再生活",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "再生産",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 11,
+     "chapter": 3,
+     "topic": "語彙・語形成",
+     "question_text": "この容器は（ ______ ）分解が可能な素材で作られている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "生分解",
+      "生分解性",
+      "生分解化",
+      "生分解感"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 2,
+      "explanation": "「生分解性」が入ります。<br>接辞や語の組み合わせで、複雑な意味の語が生まれます。<br>接辞の意味をしっかり理解することが、解答のポイントです。<br>類義語との区別が難しい。文脈に応じた使い方をしっかり習得しましょう。",
+      "options": [
+       {
+        "text": "生分解",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "生分解性",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "生分解化",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "生分解感",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 12,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "友達（ともだち）の急な呼び出しに、______駆けつけた。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "慌てて",
+      "うっかり",
+      "すっきり",
+      "しっかり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「慌てて」が正解です。<br>「慌てて」は文脈で何を説明するか、複数の選択肢と比較して判断する語です。<br>文脈全体から、語の意味を読み取ることが大切です。<br>基本から応用へ。この語が読めると文脈判断が広がります。",
+      "options": [
+       {
+        "text": "慌てて",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "うっかり",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "すっきり",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "しっかり",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 13,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "急な雨に降られて、（ ______ ）濡れてしまった。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "びしょびしょ",
+      "あっさり",
+      "うっすら",
+      "うっかり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「びしょびしょ」が正解です。<br>「びしょびしょ」は文脈で何を説明するか、複数の選択肢と比較して判断する語です。<br>文脈全体から、語の意味と役割を読み取ることが大切です。<br>より高度な語彙。この段階で理解できると、読解力が大きく伸びます。",
+      "options": [
+       {
+        "text": "びしょびしょ",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "あっさり",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "うっすら",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "うっかり",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 14,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "彼の誠実な対応によって、顧客の不信感は ______ 解消された。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "徐々に",
+      "めったに",
+      "一概に",
+      "むしろ"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「徐々に」が正解です。<br>「徐々に」は文脈で何を説明するか、複数の選択肢と比較して判断する語です。<br>文脈全体から、語の意味と役割を読み取ることが大切です。<br>これが使いこなせると、日本語の表現の幅が広がります。",
+      "options": [
+       {
+        "text": "徐々に",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "めったに",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "一概に",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "むしろ",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 15,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "今回のプロジェクトの成功は、チーム全員の協力の______だ。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "たまもの",
+      "あしからず",
+      "うとうと",
+      "すんなり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「たまもの」が正解です。<br>「たまもの」は文脈で何を説明するか、複数の選択肢と比較して判断する語です。<br>文脈全体から、語の意味を読み取ることが大切です。<br>文脈を読み取る力が求められる、レベルアップの語。",
+      "options": [
+       {
+        "text": "たまもの",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "あしからず",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "うとうと",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "すんなり",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 16,
+     "chapter": 4,
+     "topic": "語彙・文脈規定",
+     "question_text": "渋滞（じゅうたい）を避（さ）けるために、______を選（えら）んで運転（うんてん）した。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "回りくどい",
+      "遠回りな",
+      "回り道",
+      "迂回"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 3,
+      "explanation": "「回り道」が正解です。<br>「回り道」は文脈で何を説明するか、複数の選択肢と比較して判断する語です。<br>文脈全体から、語の意味と役割を読み取ることが大切です。<br>複雑な文脈でも正確に読み取ることが大切。確実に覚えましょう。",
+      "options": [
+       {
+        "text": "回りくどい",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "遠回りな",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "回り道",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "迂回",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 17,
+     "chapter": 5,
+     "topic": "語彙・言い換え類義",
+     "question_text": "古い習慣（しゅうかん）を<u>取り払う</u>。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "取り除く",
+      "受け入れる",
+      "維持する",
+      "評価する"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「取り除く」が正解です。<br>下線語と正解語の意味の重なり方と、ニュアンスの違いを理解する問題です。<br>複数の選択肢から、最も近い意味の語を選びます。<br>これが理解できれば、より自然な日本語が近づきます。",
+      "options": [
+       {
+        "text": "取り除く",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "受け入れる",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "維持する",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "評価する",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 18,
+     "chapter": 5,
+     "topic": "語彙・言い換え類義",
+     "question_text": "彼の主張は論理的で、非常に <u>説得力</u> がある。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "納得させる力",
+      "威圧する力",
+      "感動させる力",
+      "変化させる力"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「納得させる力」が正解です。<br>下線語と正解語の意味の重なり方と、微妙なニュアンスの違いを理解する問題です。<br>複数の選択肢から、文脈に最も合う意味の語を選びます。<br>より高度な語彙。この段階で理解できると、読解力が大きく伸びます。",
+      "options": [
+       {
+        "text": "納得させる力",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "威圧する力",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "感動させる力",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "変化させる力",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 19,
+     "chapter": 5,
+     "topic": "語彙・言い換え類義",
+     "question_text": "会議の時間を<u>変更</u>した。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "ずらした",
+      "はぶいた",
+      "ひかえた",
+      "あきらめた"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「ずらした」が正解です。<br>下線語と正解語の意味の重なり方と、微妙なニュアンスの違いを理解する問題です。<br>複数の選択肢から、文脈に最も合う意味の語を選びます。<br>ニュアンスの違いが重要。比較しながら学習することがポイントです。",
+      "options": [
+       {
+        "text": "ずらした",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "はぶいた",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "ひかえた",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "あきらめた",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 20,
+     "chapter": 6,
+     "topic": "語彙・用法",
+     "question_text": "<u>引き受ける</u>",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "依頼された講演会の講師を、喜んで引き受けることにした。",
+      "荷物が重すぎたので、車の中にカバンを引き受けた。",
+      "雨が急に降り出したので、持っていた傘を引き受けて差した。",
+      "友達の家を訪問するために、事前に連絡を引き受けた。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「引き受ける」が正しく使えているのは、この用法です。<br>「引き受ける」が使える対象・文脈と、使えない場合を区別することが重要です。<br>複数の選択肢を比較して、「引き受ける」の適切な用法を判断します。<br>これが理解できれば、より自然な日本語が近づきます。",
+      "options": [
+       {
+        "text": "依頼された講演会の講師を、喜んで引き受けることにした。",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "荷物が重すぎたので、車の中にカバンを引き受けた。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "雨が急に降り出したので、持っていた傘を引き受けて差した。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "友達の家を訪問するために、事前に連絡を引き受けた。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 21,
+     "chapter": 6,
+     "topic": "語彙・用法",
+     "question_text": "<u>めっきり</u>",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "朝晩はめっきり涼しくなり、秋の訪れを感じる。",
+      "彼はめっきり走るのが速くて、クラスで一番だ。",
+      "荷物が重いので、めっきり持って運んだ。",
+      "明日は大事なテストがあるので、めっきり勉強した。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「めっきり」が正しく使えているのは、この用法です。<br>「めっきり」が使える対象・文脈と、使えない場合を区別することが重要です。<br>複数の選択肢を比較して、「めっきり」の適切な用法を判断します。<br>類義語との区別が難しい。文脈に応じた使い方をしっかり習得しましょう。",
+      "options": [
+       {
+        "text": "朝晩はめっきり涼しくなり、秋の訪れを感じる。",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "彼はめっきり走るのが速くて、クラスで一番だ。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "荷物が重いので、めっきり持って運んだ。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "明日は大事なテストがあるので、めっきり勉強した。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 22,
+     "chapter": 6,
+     "topic": "語彙・用法",
+     "question_text": "<u>改める</u>",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "遅刻が多いので、生活習慣を改める必要がある。",
+      "古くなった服装を新しいデザインに改めた。",
+      "新しく購入した家具の位置を改めた。",
+      "友達の電話番号をメモ帳に改めた。"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「改める」が正しく使えているのは、この用法です。<br>「改める」が使える対象・文脈と、使えない場合を区別することが重要です。<br>複数の選択肢を比較して、「改める」の適切な用法を判断します。<br>文脈を読み取る力が求められる、レベルアップの語。",
+      "options": [
+       {
+        "text": "遅刻が多いので、生活習慣を改める必要がある。",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "古くなった服装を新しいデザインに改めた。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "新しく購入した家具の位置を改めた。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "友達の電話番号をメモ帳に改めた。",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 23,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "明日は大事な面接がある ______ 、今夜は早く寝ることにする。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "からには",
+      "ついでに",
+      "と共に",
+      "に際して"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「〜からには」は、「〜という強い理由・事実がある以上は、当然〜する」という強い意志や決定を表す基本的な文法です。<br>基礎的なレベルの問題です。<br><br>・「からには」：面接がある以上は早く寝るという決意を表すので、正解です。<br>・「ついでに」：「利用して別のことをする」という意味なので合いません。<br>・「と共に」：「〜と一緒に」という意味なので合いません。<br>・「に際して」：「〜するときに」という意味なので不自然です。<br>まずここから。絶対に覚えたい基本の形です。",
+      "options": [
+       {
+        "text": "からには",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "ついでに",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "と共に",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "に際して",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 24,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "たとえどれほどの犠牲を払う ______ 、我々はこの計画を最後まで完遂しなければならない。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "ことになろうとも",
+      "ことになるとはいえ",
+      "ことになるとすれば",
+      "ことになりそうにない"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「〜ことになろうとも」は、「たとえ〜という事態・条件になっても」という強い譲歩と強い決意を表す表現です。難易度の高い問題です。<br><br>・「ことになろうとも」：強い譲歩と意思を表すため正解です。<br>・「ことになるとはいえ」：確定事実を受ける傾向が強く、仮定条件の文脈に合いません。<br>・「ことになるとすれば」：単純な仮定条件になり強い決意の文脈に合いません。<br>・「ことになりそうにない」：否定推量になり文脈が成り立ちません。<br>発展レベル。硬い書き言葉で使われる表現です。読んで意味が分かれば合格ライン。",
+      "options": [
+       {
+        "text": "ことになろうとも",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "ことになるとはいえ",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "ことになるとすれば",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "ことになりそうにない",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 25,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "この難しいプロジェクトを成功させられる人は、経験豊富な彼を ______ ほかにいない。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "おいて",
+      "限って",
+      "とおして",
+      "めざして"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「〜をおいて〜ない」は、「〜のほかに、〜できる人（もの）はいない」と高く評価（ひょうか）するときに使う表現です。<br><br>・「おいて」：「彼をおいてほかにいない（＝彼以外に適任（てきにん）はいない）」という意味になり、正解です。<br>・「限（かぎ）って」：「〜だけに特別（とくべつ）に」という意味なので合いません。<br>・「とおして」：「〜を手段（しゅだん）として」という意味になり、不自然です。<br>・「めざして」：「〜を目標（もくひょう）にして」という意味なので合いません。<br>発展レベル。硬い書き言葉で使われる表現です。読んで意味が分かれば合格ライン。",
+      "options": [
+       {
+        "text": "おいて",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "限って",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "とおして",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "めざして",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 26,
+     "chapter": 7,
+     "topic": "文法・文の文法1",
+     "question_text": "このホテルは価格が高い（ ______ ）、サービスの質も高い。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "だけに",
+      "に反して",
+      "にあたって",
+      "に際して"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「〜だけに」は、「〜という理由（りゆう）があるからこそ、それにふさわしく」という意味（いみ）です。<br>「に反（はん）して」は、予想（よそう）と反対（はんたい）のことを表すので、合いません。<br>「にあたって」は、何かを始める時に使う言葉なので、合いません。<br>「に際（さい）して」も、何かをする時に使う言葉なので、合いません。<br>標準レベル。ここが安定して解けるとN2合格が見えてきます。",
+      "options": [
+       {
+        "text": "だけに",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "に反して",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "にあたって",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "に際して",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 27,
+     "chapter": 8,
+     "topic": "文法・文の文法2",
+     "question_text": "______ ______ __★__ ______ 、彼は計画を変えなかった。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "困難が",
+      "立ちはだかろうと",
+      "目の前に",
+      "いくら"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 3,
+      "explanation": "正（ただ）しい順番（じゅんばん）は「いくら　困難（こんなん）が　目（め）の前（まえ）に　立（た）ちはだかろうと」です。<br>★の位置に入る言葉は「目（め）の前（まえ）に」です。<br>「立（た）ちはだかる」は、「目（め）の前（まえ）に」と一緒（いっしょ）に使（つか）うことが多（おお）い言葉です。<br>「いくら〜ても／〜ろうと」は、「どれだけ〜しても」という意味（いみ）を表（あらわ）します。<br>標準レベル。本番で合否を分けやすいタイプの問題です。",
+      "options": [
+       {
+        "text": "困難が",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "立ちはだかろうと",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "目の前に",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "いくら",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 28,
+     "chapter": 8,
+     "topic": "文法・文の文法2",
+     "question_text": "彼は ______ ______ __★__ ______ 合格することができた。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "努力の",
+      "甲斐があって",
+      "見事に",
+      "厳しい"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 2,
+      "explanation": "正しい順番（じゅんばん）は、「厳しい 努力の 甲斐があって 見事に」です。<br>選択肢の順番は「4:厳しい 1:努力の 2:甲斐があって 3:見事に」となるため、3番目の★は「甲斐があって」です。<br>「〜のかいがあって」は、「〜した甲斐（成果・効果）があって良い結果になった」という意味（いみ）を表（あらわ）します。<br>標準レベル。前後の文脈をていねいに読むのがコツです。",
+      "options": [
+       {
+        "text": "努力の",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "甲斐があって",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "見事に",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "厳しい",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 29,
+     "chapter": 9,
+     "topic": "文法・文章の文法",
+     "question_text": "文章中の [ 1798 ] に入る最も適切なものを選びなさい。<br><br>【文章】<br>読書は知的な好奇心を刺激し、思考力を養うために非常に効果的である。[ 1798 ] 、忙しい毎日の中で読書の時間を確保することは容易ではない。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "しかし",
+      "だから",
+      "例えば",
+      "また"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "正解は「しかし」です。<br>前の文では「効果的（こうかてき）だ」という良い面（めん）を挙げ、後ろの文では「確保（かくほ）は難しい」という反対（はんたい）の面を述べています。逆接（ぎゃくせつ）の接続詞（せつぞくし）「しかし」が最も基本（きほん）的で適切です。<br>基礎レベル。ここを固めておくと後がぐっと楽になります。",
+      "options": [
+       {
+        "text": "しかし",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "だから",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "例えば",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "また",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    },
+    {
+     "position": 30,
+     "chapter": 9,
+     "topic": "文法・文章の文法",
+     "question_text": "最近は環境問題への関心が高まっている。多くの企業がエコ活動に取り組んでいる。（ ______ ）、個人でもゴミの分別の意識が上がっている。",
+     "is_html": true,
+     "audio_url": null,
+     "options": [
+      "また",
+      "なぜなら",
+      "しかし",
+      "つまり"
+     ],
+     "choice": null,
+     "confidence": null,
+     "response_time_ms": 0,
+     "flagged": false,
+     "understanding": null,
+     "review_flag": false,
+     "grade": {
+      "is_correct": null,
+      "correct_choice": 1,
+      "explanation": "「また」は、前の内容（ないよう）に別の同じような内容を付け加（くわ）えるときに使います。<br>「なぜなら」は理由（りゆう）、「しかし」は反対（はんたい）の内容、「つまり」はまとめや言い換え（いいかえ）のときに使うので合いません。<br>標準レベル。本番で合否を分けやすいタイプの問題です。",
+      "options": [
+       {
+        "text": "また",
+        "explanation": "",
+        "pool": "correct",
+        "is_correct": true
+       },
+       {
+        "text": "なぜなら",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "しかし",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       },
+       {
+        "text": "つまり",
+        "explanation": "",
+        "pool": "incorrect",
+        "is_correct": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

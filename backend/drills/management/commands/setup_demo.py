@@ -5,6 +5,8 @@ from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
+from drills.models import Exam
+
 IT = settings.REPO_DIR / "prototype/it/GenAI_Passport/data"
 IT_BANKS = [IT / "GenAI_pp_1-2-4.json", IT / "polarity_demo_questions.json"]
 FIXED_CONFIGS = [
@@ -32,6 +34,10 @@ class Command(BaseCommand):
         ):
             if files:
                 call_command(command, *files, stdout=self.stdout)
+        # The IT bank format carries no exam name.
+        Exam.objects.filter(exam_id="GENAI_PASSPORT", title="GENAI_PASSPORT").update(
+            title="生成AIパスポート"
+        )
         name = os.environ.get("DEMO_ADMIN_USERNAME")
         password = os.environ.get("DEMO_ADMIN_PASSWORD")
         if name and password and not get_user_model().objects.filter(username=name).exists():

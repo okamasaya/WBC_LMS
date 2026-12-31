@@ -14,23 +14,28 @@ BY_SKILL = {skill: BKTParameters(**values) for skill, values in _config["bySkill
 
 
 def estimate_mastery(user, skill_id=None):
-    """Return the model's states and history. Recomputed from every answer each time."""
-    items = ExerciseItem.objects.filter(exercise__user=user, answered_at__isnull=False)
+    """Return the model's states and history, recomputed from every graded answer."""
+    items = ExerciseItem.objects.filter(exercise__user=user, is_correct__isnull=False)
     if skill_id:
         items = items.filter(question__skill_id=skill_id)
+    # Only the needed columns: loading whole items is most of the cost for a long history.
+    rows = items.values_list(
+        "pk", "exercise_id", "position", "answered_at", "is_correct",
+        "question__question_id", "question__skill_id", "question__skill_name",
+    )
     records = [
         {
             "StudentID": str(user.pk),
-            "SkillID": item.question.skill_id,
-            "SkillName": item.question.skill_name,
-            "SessionID": str(item.exercise_id),
-            "ResultID": str(item.pk),
-            "QuestionID": item.question.question_id,
-            "QuestionSequence": item.position,
-            "AnsweredAt": item.answered_at.isoformat(),
+            "SkillID": skill,
+            "SkillName": skill_name,
+            "SessionID": str(exercise_id),
+            "ResultID": str(pk),
+            "QuestionID": question_id,
+            "QuestionSequence": position,
+            "AnsweredAt": answered_at.isoformat(),
             "IsAnswered": True,
-            "IsCorrect": item.is_correct,
+            "IsCorrect": is_correct,
         }
-        for item in items.select_related("question")
+        for pk, exercise_id, position, answered_at, is_correct, question_id, skill, skill_name in rows
     ]
     return estimate(records, DEFAULTS, BY_SKILL)

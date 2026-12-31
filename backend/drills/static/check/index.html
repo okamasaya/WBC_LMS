@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API動作確認</title>
+<style>
+body { max-width: 46rem; margin: 0 auto; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.7; }
+fieldset { margin: 1rem 0; } label { display: block; } button, select, input { font: inherit; }
+#message { color: #b00020; } table { border-collapse: collapse; } td, th { border: 1px solid #999; padding: .2rem .6rem; }
+.explanation { border-left: 4px solid #999; padding-left: .8rem; }
+</style>
+</head>
+<body>
+<h1>API動作確認</h1>
+<p id="source"></p>
+<p id="message" role="alert"></p>
+<form id="login" hidden>
+    <label>ユーザー名 <input name="username" autocomplete="username" required></label>
+    <label>パスワード <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>ログイン</button>
+</form>
+<section id="start" hidden>
+    <label>試験 <select id="exam"></select></label>
+    <button id="drill">練習を始める（3問）</button>
+    <button id="actual">模試を始める</button>
+    <h2>途中と過去の演習</h2>
+    <ul id="history"></ul>
+    <h2>理解度の推定</h2>
+    <table><thead><tr><th>スキル</th><th>回答数</th><th>習得確率（仮の値）</th></tr></thead><tbody id="mastery"></tbody></table>
+</section>
+<section id="exercise" hidden>
+    <h2 id="heading" tabindex="-1"></h2>
+    <p id="clock"></p>
+    <div id="items"></div>
+    <button id="finish">終了する</button>
+    <button id="back">一覧に戻る</button>
+</section>
+<script type="module">
+import { createApi } from './api.mjs';
+import { createMockApi } from './mock.mjs';
+
+// 動作確認のための画面です。デザインの見本ではありません。
+const $ = id => document.getElementById(id);
+const wanted = new URLSearchParams(location.search).get('api');
+const useServer = wanted ? wanted === 'server' : location.pathname.startsWith('/static/');
+const api = useServer ? createApi() : await createMockApi();
+$('source').textContent = useServer ? '接続先: このサーバー' : '接続先: 見本データ（保存されません。出題は固定です）';
+let exams = [], exercise = null, timer = null;
+
+const escape = text => text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// is_htmlの本文で使うタグは<br>と<u>だけ。それ以外は文字として表示する。
+const html = (text, isHtml) => isHtml ? escape(text).replace(/&#60;(br|u|\/u)\s*\/?&#62;/g, '<$1>') : escape(text);
+const run = action => async event => {
+    event?.preventDefault();
+    $('message').textContent = '';
+    try { await action(event); }
+    catch (error) {
+        $('message').textContent = error.message;
+        if (error.status === 401) { $('login').hidden = false; $('start').hidden = $('exercise').hidden = true; }
+    }
+};
+
+async function showStart() {
+    clearInterval(timer);
+    exams = await api('GET', '/exams');
+    const [history, mastery] = await Promise.all([api('GET', '/exercises'), api('GET', '/mastery')]);
+    $('login').hidden = $('exercise').hidden = true; $('start').hidden = false;
+    $('exam').innerHTML = exams.map(e => `<option value="${escape(e.exam_id)}">${escape(e.title)}</option>`).join('');
+    $('exam').onchange = () => { $('actual').disabled = !exams.find(e => e.exam_id === $('exam').value).actual; };
+    $('exam').onchange();
+    $('history').replaceChildren(...history.items.map(e => {
+        const li = document.createElement('li'), button = document.createElement('button');
+        button.textContent = e.finished_at ? '結果を見る' : '再開する';
+        button.onclick = run(async () => showExercise(await api('GET', `/exercises/${e.id}`)));
+        li.append(`${e.exam_title} ${e.kind === 'actual' ? '模試' : '練習'} ${e.answered_count}/${e.question_count}問 `, button);
+        return li;
+    }));
+    $('mastery').innerHTML = mastery.map(m => `<tr><td>${escape(m.skill_name)}</td><td>${m.attempts}</td><td>${Math.round(m.p_mastery * 100)}%</td></tr>`).join('');
+}
+
+function showExercise(data) {
+    exercise = data;
+    $('start').hidden = true; $('exercise').hidden = false;
+    const done = Boolean(data.finished_at);
+    $('heading').textContent = done ? `${data.exam_title}: ${data.correct_count}/${data.question_count}問 正解` : data.exam_title;
+    $('finish').hidden = done;
+    $('items').replaceChildren(...data.items.map(renderItem));
+    clearInterval(timer);
+    $('clock').textContent = '';
+    if (!done && data.remaining_seconds !== null) {
+        const end = performance.now() + data.remaining_seconds * 1000;
+        const tick = run(async () => {
+            const left = Math.max(0, Math.ceil((end - performance.now()) / 1000));
+            $('clock').textContent = `残り ${Math.floor(left / 60)}分${left % 60}秒`;
+            if (!left) { clearInterval(timer); showExercise(await api('GET', `/exercises/${data.id}`)); }
+        });
+        timer = setInterval(tick, 1000); tick();
+    }
+    $('heading').focus();
+}
+
+function renderItem(item) {
+    const path = `/exercises/${exercise.id}/items/${item.position}`;
+    const box = document.createElement('fieldset');
+    const opened = performance.now();
+    const locked = Boolean(item.grade);
+    box.innerHTML = `<legend>問${item.position}</legend><p>${html(item.question_text, item.is_html)}</p>
+        ${item.audio_url ? `<audio controls src="${escape(item.audio_url)}"></audio>` : ''}
+        ${item.options.map((o, i) => `<label><input type="radio" name="q${item.position}" value="${i + 1}" ${item.choice === i + 1 ? 'checked' : ''} ${locked ? 'disabled' : ''}> ${html(o, item.is_html)}</label>`).join('')}
+        <div class="explanation"></div>`;
+    const explanation = box.querySelector('.explanation');
+    const showGrade = (grade, mastery) => {
+        const status = grade.is_correct === null ? '未回答' : grade.is_correct ? '正解' : '不正解';
+        explanation.innerHTML = `<p><strong>${status}</strong>（正解は${grade.correct_choice}番）${mastery ? ` ${escape(mastery.skill_name)}の習得確率 ${Math.round(mastery.p_mastery * 100)}%` : ''}</p>
+            <p>${html(grade.explanation, item.is_html)}</p>`;
+    };
+    if (item.grade) showGrade(item.grade);
+    box.addEventListener('change', run(async event => {
+        const choice = Number(event.target.value);
+        if (exercise.kind === 'actual') { await api('PATCH', `${path}/progress`, { choice }); return; }
+        const grade = await api('POST', `${path}/answer`, { choice, response_time_ms: Math.round(performance.now() - opened) });
+        box.querySelectorAll('input').forEach(input => { input.disabled = true; });
+        showGrade(grade, grade.mastery);
+    }));
+    return box;
+}
+
+$('login').onsubmit = run(async event => {
+    await api('POST', '/auth/login', Object.fromEntries(new FormData(event.target)));
+    await showStart();
+});
+$('drill').onclick = run(async () => showExercise(await api('POST', '/exercises', { exam_id: $('exam').value, count: 3 })));
+$('actual').onclick = run(async () => showExercise(await api('POST', '/actual-exercises', { exam_id: $('exam').value })));
+$('finish').onclick = run(async () => showExercise(await api('POST', `/exercises/${exercise.id}/finish`)));
+$('back').onclick = run(showStart);
+run(showStart)();
+</script>
+</body>
+</html>

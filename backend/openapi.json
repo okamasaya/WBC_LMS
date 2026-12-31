@@ -1,0 +1,1787 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "自作LMS API",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "paths": {
+    "/api/v1/auth/csrf": {
+      "get": {
+        "operationId": "drills_api_csrf",
+        "summary": "CSRF Cookieを受け取る",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "drills_api_log_in",
+        "summary": "ログイン",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "drills_api_log_out",
+        "summary": "ログアウト",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exams": {
+      "get": {
+        "operationId": "drills_api_exams",
+        "summary": "出題できる試験、分類、画面の設定",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExamOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exams"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exercises": {
+      "get": {
+        "operationId": "drills_api_list_exercises",
+        "summary": "演習の履歴（新しい順）",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "finished",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Finished"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExercisePage"
+                }
+              }
+            }
+          }
+        },
+        "description": "`finished=false`で、再開できる途中の演習だけを返す。",
+        "tags": [
+          "exercises"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "drills_api_create_exercise",
+        "summary": "プールから出題して練習を始める",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/actual-exercises": {
+      "post": {
+        "operationId": "drills_api_create_actual",
+        "summary": "模試を始める",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActualIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exercises/{exercise_id}": {
+      "get": {
+        "operationId": "drills_api_get_exercise",
+        "summary": "演習の状態。再開にも使う",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exercise_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Exercise Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exercises/{exercise_id}/items/{position}/answer": {
+      "post": {
+        "operationId": "drills_api_answer",
+        "summary": "練習の回答を確定し、採点結果と解説を受け取る",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exercise_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Exercise Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "position",
+            "schema": {
+              "title": "Position",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exercises/{exercise_id}/items/{position}/progress": {
+      "patch": {
+        "operationId": "drills_api_progress",
+        "summary": "解答中の途中保存。模試の回答はここへ送る",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exercise_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Exercise Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "position",
+            "schema": {
+              "title": "Position",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgressIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exercises/{exercise_id}/items/{position}/review": {
+      "patch": {
+        "operationId": "drills_api_review",
+        "summary": "解説を読んだ後の理解度と復習の印",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exercise_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Exercise Id",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "position",
+            "schema": {
+              "title": "Position",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exercises/{exercise_id}/finish": {
+      "post": {
+        "operationId": "drills_api_finish",
+        "summary": "演習を終える。模試はここで採点する",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exercise_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Exercise Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/exercises/{exercise_id}/results": {
+      "get": {
+        "operationId": "drills_api_results",
+        "summary": "レポートとCSVの元になる結果データ",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "exercise_id",
+            "schema": {
+              "format": "uuid",
+              "title": "Exercise Id",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultsOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "exercises"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mastery": {
+      "get": {
+        "operationId": "drills_api_mastery",
+        "summary": "スキルごとの理解度推定",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SkillMastery"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "mastery"
+        ],
+        "security": [
+          {
+            "SessionAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Message": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "title": "Message",
+        "type": "object"
+      },
+      "UserOut": {
+        "properties": {
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ],
+        "title": "UserOut",
+        "type": "object"
+      },
+      "LoginIn": {
+        "properties": {
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginIn",
+        "type": "object"
+      },
+      "ActualOut": {
+        "properties": {
+          "time_limit_minutes": {
+            "title": "Time Limit Minutes",
+            "type": "number"
+          },
+          "question_count": {
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "record_confidence": {
+            "title": "Record Confidence",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "time_limit_minutes",
+          "question_count",
+          "record_confidence"
+        ],
+        "title": "ActualOut",
+        "type": "object"
+      },
+      "CategoryOut": {
+        "properties": {
+          "category_lv1": {
+            "title": "Category Lv1",
+            "type": "string"
+          },
+          "category_lv2": {
+            "title": "Category Lv2",
+            "type": "string"
+          },
+          "category_lv3": {
+            "title": "Category Lv3",
+            "type": "string"
+          },
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          },
+          "skill_name": {
+            "title": "Skill Name",
+            "type": "string"
+          },
+          "question_count": {
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "easy_count": {
+            "description": "難易度1〜3の問題数",
+            "title": "Easy Count",
+            "type": "integer"
+          },
+          "hard_count": {
+            "description": "難易度3〜5の問題数",
+            "title": "Hard Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category_lv1",
+          "category_lv2",
+          "category_lv3",
+          "skill_id",
+          "skill_name",
+          "question_count",
+          "easy_count",
+          "hard_count"
+        ],
+        "title": "CategoryOut",
+        "type": "object"
+      },
+      "DrillSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "question_counts": {
+            "default": [
+              "all"
+            ],
+            "description": "画面で選べる問題数",
+            "items": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "const": "all",
+                  "type": "string"
+                }
+              ]
+            },
+            "title": "Question Counts",
+            "type": "array"
+          },
+          "default_question_count": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "const": "all",
+                "type": "string"
+              }
+            ],
+            "default": "all",
+            "title": "Default Question Count"
+          },
+          "difficulty_modes": {
+            "default": [
+              "all"
+            ],
+            "description": "easyは難易度1〜3、hardは3〜5",
+            "items": {
+              "enum": [
+                "all",
+                "easy",
+                "hard"
+              ],
+              "type": "string"
+            },
+            "title": "Difficulty Modes",
+            "type": "array"
+          },
+          "default_difficulty_mode": {
+            "default": "all",
+            "enum": [
+              "all",
+              "easy",
+              "hard"
+            ],
+            "title": "Default Difficulty Mode",
+            "type": "string"
+          },
+          "allow_category_selection": {
+            "default": true,
+            "title": "Allow Category Selection",
+            "type": "boolean"
+          },
+          "record_confidence": {
+            "default": true,
+            "description": "自信度を記録するかの初期値",
+            "title": "Record Confidence",
+            "type": "boolean"
+          },
+          "allow_confidence_toggle": {
+            "default": true,
+            "description": "falseならrecord_confidenceで固定",
+            "title": "Allow Confidence Toggle",
+            "type": "boolean"
+          },
+          "shuffle_questions": {
+            "default": true,
+            "title": "Shuffle Questions",
+            "type": "boolean"
+          },
+          "shuffle_options": {
+            "default": true,
+            "title": "Shuffle Options",
+            "type": "boolean"
+          }
+        },
+        "title": "DrillSettings",
+        "type": "object"
+      },
+      "ExamOut": {
+        "properties": {
+          "exam_id": {
+            "title": "Exam Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "exam_type": {
+            "title": "Exam Type",
+            "type": "string"
+          },
+          "exam_level": {
+            "title": "Exam Level",
+            "type": "string"
+          },
+          "has_polarity": {
+            "description": "適切・不適切の切り替え型を含むか。含むときだけmodeを選ばせる",
+            "title": "Has Polarity",
+            "type": "boolean"
+          },
+          "drill": {
+            "$ref": "#/components/schemas/DrillSettings"
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActualOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "模試がない試験はnull"
+          },
+          "categories": {
+            "description": "表示順",
+            "items": {
+              "$ref": "#/components/schemas/CategoryOut"
+            },
+            "title": "Categories",
+            "type": "array"
+          }
+        },
+        "required": [
+          "exam_id",
+          "title",
+          "exam_type",
+          "exam_level",
+          "has_polarity",
+          "drill",
+          "actual",
+          "categories"
+        ],
+        "title": "ExamOut",
+        "type": "object"
+      },
+      "ExercisePage": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "count",
+          "items"
+        ],
+        "title": "ExercisePage",
+        "type": "object"
+      },
+      "ExerciseSummary": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "exam_id": {
+            "title": "Exam Id",
+            "type": "string"
+          },
+          "exam_title": {
+            "title": "Exam Title",
+            "type": "string"
+          },
+          "kind": {
+            "description": "drill=練習、actual=模試",
+            "enum": [
+              "drill",
+              "actual"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "difficulty": {
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "record_confidence": {
+            "title": "Record Confidence",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "nullなら途中。同じ問題から再開できる",
+            "title": "Finished At"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "模試の期限。過ぎるとサーバーが自動で採点する",
+            "title": "Deadline"
+          },
+          "remaining_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "応答した時点の残り秒数。画面の時計はこれに合わせる",
+            "title": "Remaining Seconds"
+          },
+          "question_count": {
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "answered_count": {
+            "title": "Answered Count",
+            "type": "integer"
+          },
+          "correct_count": {
+            "description": "採点済みの正解数。模試では終了まで0",
+            "title": "Correct Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "exam_id",
+          "exam_title",
+          "kind",
+          "mode",
+          "difficulty",
+          "record_confidence",
+          "created_at",
+          "finished_at",
+          "deadline",
+          "remaining_seconds",
+          "question_count",
+          "answered_count",
+          "correct_count"
+        ],
+        "title": "ExerciseSummary",
+        "type": "object"
+      },
+      "ExerciseOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "exam_id": {
+            "title": "Exam Id",
+            "type": "string"
+          },
+          "exam_title": {
+            "title": "Exam Title",
+            "type": "string"
+          },
+          "kind": {
+            "description": "drill=練習、actual=模試",
+            "enum": [
+              "drill",
+              "actual"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "difficulty": {
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "record_confidence": {
+            "title": "Record Confidence",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "nullなら途中。同じ問題から再開できる",
+            "title": "Finished At"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "模試の期限。過ぎるとサーバーが自動で採点する",
+            "title": "Deadline"
+          },
+          "remaining_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "応答した時点の残り秒数。画面の時計はこれに合わせる",
+            "title": "Remaining Seconds"
+          },
+          "question_count": {
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "answered_count": {
+            "title": "Answered Count",
+            "type": "integer"
+          },
+          "correct_count": {
+            "description": "採点済みの正解数。模試では終了まで0",
+            "title": "Correct Count",
+            "type": "integer"
+          },
+          "skill_scores": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SkillScore"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "分類別の成績。終了までnull",
+            "title": "Skill Scores"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "exam_id",
+          "exam_title",
+          "kind",
+          "mode",
+          "difficulty",
+          "record_confidence",
+          "created_at",
+          "finished_at",
+          "deadline",
+          "remaining_seconds",
+          "question_count",
+          "answered_count",
+          "correct_count",
+          "skill_scores",
+          "items"
+        ],
+        "title": "ExerciseOut",
+        "type": "object"
+      },
+      "Grade": {
+        "properties": {
+          "is_correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Correct"
+          },
+          "correct_choice": {
+            "title": "Correct Choice",
+            "type": "integer"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/GradedOption"
+            },
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "is_correct",
+          "correct_choice",
+          "explanation",
+          "options"
+        ],
+        "title": "Grade",
+        "type": "object"
+      },
+      "GradedOption": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "pool": {
+            "title": "Pool",
+            "type": "string"
+          },
+          "is_correct": {
+            "title": "Is Correct",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "text",
+          "explanation",
+          "pool",
+          "is_correct"
+        ],
+        "title": "GradedOption",
+        "type": "object"
+      },
+      "ItemOut": {
+        "properties": {
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "chapter": {
+            "title": "Chapter",
+            "type": "integer"
+          },
+          "topic": {
+            "title": "Topic",
+            "type": "string"
+          },
+          "question_text": {
+            "title": "Question Text",
+            "type": "string"
+          },
+          "is_html": {
+            "description": "trueなら本文、選択肢、解説は<br>と<u>を含むHTML。falseは文字のまま表示する",
+            "title": "Is Html",
+            "type": "boolean"
+          },
+          "audio_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "聴解の音声。ない問題はnull",
+            "title": "Audio Url"
+          },
+          "options": {
+            "description": "表示順の選択肢本文",
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "choice": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Choice"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "response_time_ms": {
+            "title": "Response Time Ms",
+            "type": "integer"
+          },
+          "flagged": {
+            "title": "Flagged",
+            "type": "boolean"
+          },
+          "understanding": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Understanding"
+          },
+          "review_flag": {
+            "title": "Review Flag",
+            "type": "boolean"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "正解と解説。練習は回答後、模試は終了後にだけ返す。それまではnull"
+          }
+        },
+        "required": [
+          "position",
+          "chapter",
+          "topic",
+          "question_text",
+          "is_html",
+          "audio_url",
+          "options",
+          "choice",
+          "confidence",
+          "response_time_ms",
+          "flagged",
+          "understanding",
+          "review_flag",
+          "grade"
+        ],
+        "title": "ItemOut",
+        "type": "object"
+      },
+      "SkillScore": {
+        "properties": {
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          },
+          "skill_name": {
+            "title": "Skill Name",
+            "type": "string"
+          },
+          "question_count": {
+            "title": "Question Count",
+            "type": "integer"
+          },
+          "correct_count": {
+            "title": "Correct Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "skill_id",
+          "skill_name",
+          "question_count",
+          "correct_count"
+        ],
+        "title": "SkillScore",
+        "type": "object"
+      },
+      "ExerciseIn": {
+        "properties": {
+          "exam_id": {
+            "title": "Exam Id",
+            "type": "string"
+          },
+          "mode": {
+            "default": "mixed",
+            "enum": [
+              "appropriate",
+              "inappropriate",
+              "mixed"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "category_lv1": {
+            "default": "",
+            "description": "空なら全分類",
+            "title": "Category Lv1",
+            "type": "string"
+          },
+          "category_lv2": {
+            "default": "",
+            "title": "Category Lv2",
+            "type": "string"
+          },
+          "category_lv3": {
+            "default": "",
+            "title": "Category Lv3",
+            "type": "string"
+          },
+          "difficulty": {
+            "default": "all",
+            "enum": [
+              "all",
+              "easy",
+              "hard"
+            ],
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "maximum": 200,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "省略すると条件に合う全問（最大200問）。足りないときは、ある分だけ出す",
+            "title": "Count"
+          },
+          "record_confidence": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "省略すると試験の設定に従う",
+            "title": "Record Confidence"
+          }
+        },
+        "required": [
+          "exam_id"
+        ],
+        "title": "ExerciseIn",
+        "type": "object"
+      },
+      "ActualIn": {
+        "properties": {
+          "exam_id": {
+            "title": "Exam Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "exam_id"
+        ],
+        "title": "ActualIn",
+        "type": "object"
+      },
+      "AnswerOut": {
+        "properties": {
+          "is_correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Correct"
+          },
+          "correct_choice": {
+            "title": "Correct Choice",
+            "type": "integer"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/GradedOption"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "mastery": {
+            "$ref": "#/components/schemas/SkillMastery",
+            "description": "この回答を反映した、この問題のスキルの推定値"
+          }
+        },
+        "required": [
+          "is_correct",
+          "correct_choice",
+          "explanation",
+          "options",
+          "mastery"
+        ],
+        "title": "AnswerOut",
+        "type": "object"
+      },
+      "SkillMastery": {
+        "properties": {
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "string"
+          },
+          "skill_name": {
+            "title": "Skill Name",
+            "type": "string"
+          },
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "correct_count": {
+            "title": "Correct Count",
+            "type": "integer"
+          },
+          "p_mastery": {
+            "description": "習得確率の推定値。仮のパラメータによる値で、校正していない",
+            "title": "P Mastery",
+            "type": "number"
+          },
+          "p_next_correct": {
+            "description": "同じスキルの次の問題に正解する確率の推定値",
+            "title": "P Next Correct",
+            "type": "number"
+          },
+          "trend": {
+            "description": "初期値から始まる、回答ごとのp_masteryの推移",
+            "items": {
+              "type": "number"
+            },
+            "title": "Trend",
+            "type": "array"
+          }
+        },
+        "required": [
+          "skill_id",
+          "skill_name",
+          "attempts",
+          "correct_count",
+          "p_mastery",
+          "p_next_correct",
+          "trend"
+        ],
+        "title": "SkillMastery",
+        "type": "object"
+      },
+      "AnswerIn": {
+        "properties": {
+          "choice": {
+            "description": "表示順の番号",
+            "maximum": 4,
+            "minimum": 1,
+            "title": "Choice",
+            "type": "integer"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "description": "1=自信がある、2=少し自信がある、3=やや不安、4=直感に近い",
+                "maximum": 4,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "response_time_ms": {
+            "default": 0,
+            "description": "この問題を表示していた累計時間。解説を読む時間は除く",
+            "maximum": 86400000,
+            "minimum": 0,
+            "title": "Response Time Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "choice"
+        ],
+        "title": "AnswerIn",
+        "type": "object"
+      },
+      "ProgressIn": {
+        "description": "送った項目だけを変更する。",
+        "properties": {
+          "choice": {
+            "anyOf": [
+              {
+                "description": "表示順の番号",
+                "maximum": 4,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "模試だけ。nullで未回答に戻す。変えると自信度は消える",
+            "title": "Choice"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "description": "1=自信がある、2=少し自信がある、3=やや不安、4=直感に近い",
+                "maximum": 4,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "模試だけ",
+            "title": "Confidence"
+          },
+          "response_time_ms": {
+            "default": 0,
+            "description": "模試だけ",
+            "maximum": 86400000,
+            "minimum": 0,
+            "title": "Response Time Ms",
+            "type": "integer"
+          },
+          "flagged": {
+            "default": false,
+            "description": "あとで確認する印。練習でも使える",
+            "title": "Flagged",
+            "type": "boolean"
+          }
+        },
+        "title": "ProgressIn",
+        "type": "object"
+      },
+      "ReviewIn": {
+        "description": "送った項目だけを変更する。",
+        "properties": {
+          "understanding": {
+            "anyOf": [
+              {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "解説の理解度。0=全然分からない、1=まだ少し分からない、2=だいたい理解できた、3=理解できた",
+            "title": "Understanding"
+          },
+          "review_flag": {
+            "default": false,
+            "description": "あとで復習する印",
+            "title": "Review Flag",
+            "type": "boolean"
+          }
+        },
+        "title": "ReviewIn",
+        "type": "object"
+      },
+      "ResultsOut": {
+        "description": "docs/standard/results.md の形。resultReport.js、resultOutput.js、resultReview.jsにそのまま渡せる。",
+        "properties": {
+          "summary": {
+            "additionalProperties": true,
+            "title": "Summary",
+            "type": "object"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "questions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "reportBaseText": {
+            "title": "Reportbasetext",
+            "type": "string"
+          },
+          "mainCatStats": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            "title": "Maincatstats",
+            "type": "object"
+          }
+        },
+        "required": [
+          "summary",
+          "records",
+          "questions",
+          "reportBaseText",
+          "mainCatStats"
+        ],
+        "title": "ResultsOut",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "SessionAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sessionid"
+      }
+    }
+  },
+  "servers": []
+}

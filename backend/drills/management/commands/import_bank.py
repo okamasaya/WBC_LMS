@@ -5,7 +5,9 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from drills.exam_settings import DrillSettings
 from drills.importing import save_bank
+from drills.models import Exam
 
 
 def load_validator():
@@ -22,9 +24,10 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("files", nargs="+", type=Path)
+        parser.add_argument("--title", help="試験名。省略すると今の名前、初回はexam_id")
 
     @transaction.atomic
-    def handle(self, files, **options):
+    def handle(self, files, title=None, **options):
         validator = load_validator()
         for path in files:
             try:
@@ -34,7 +37,14 @@ class Command(BaseCommand):
             if result["versions"] != ["0.2.0"]:
                 raise CommandError(f"{path}: schema_version 0.2.0 だけを取り込めます")
             bank = validator.load_json(path)
-            save_bank(path.stem, bank["exam_id"], [self.to_question(bank, q) for q in bank["questions"]])
+            exam, _ = Exam.objects.get_or_create(
+                exam_id=bank["exam_id"],
+                defaults={"title": bank["exam_id"], "exam_type": "IT", "drill": DrillSettings().model_dump()},
+            )
+            if title:
+                exam.title = title
+                exam.save(update_fields=["title"])
+            save_bank(path.stem, exam, [self.to_question(bank, q) for q in bank["questions"]])
             self.stdout.write(f"{path.name}: {result['questions']}問 / {result['options']}候補")
 
     def to_question(self, bank, q):
@@ -43,6 +53,7 @@ class Command(BaseCommand):
             "question_id": q["question_id"],
             "question_type": q["question_type"],
             "chapter": q["chapter"],
+            "category_lv1": f"第{q['chapter']}章",
             "topic": q["topic"],
             "question": q["question"],
             "instructions": q.get("instructions", {}),

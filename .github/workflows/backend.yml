@@ -1,7 +1,7 @@
 name: backend
 on:
   pull_request:
-    paths: [backend/**, infra/**, scripts/validate-it-bank.py, prototype/it/**, prototype/language/**, sandbox/dashboard/bkt/**, .github/workflows/backend.yml]
+    paths: [backend/**, infra/**, scripts/validate-it-bank.py, prototype/assets/js/shared/**, prototype/assets/js/drill_IT/results.mjs, prototype/it/**, prototype/language/**, sandbox/dashboard/bkt/**, .github/workflows/backend.yml]
   push:
     branches: [main]
     paths: [backend/**, scripts/validate-it-bank.py, prototype/it/**, prototype/language/**, sandbox/dashboard/bkt/**, .github/workflows/backend.yml]
